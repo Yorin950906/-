@@ -1,210 +1,491 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>氣泡排序法 (Bubble Sort) 動態示範 - 數字排序</title>
+    <title>🎯 排序算法互動學習平台</title>
     <style>
-        body { font-family: Arial, sans-serif; margin: 20px; }
-        h1,h2 { color: #333; }
-        #visualization { 
-            margin-top: 20px;
-            display: flex;
-            align-items: flex-end;
-            height: 250px;
-            border: 1px solid #ccc;
-            padding: 10px;
-            background: linear-gradient(180deg, #f0f8ff 0%, #e6f7ff 100%);
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
-        .bar {
-            background-color: #4CAF50;
-            color: white;
-            margin: 0 4px;
+
+        body {
+            font-family: 'Outfit', 'Noto Sans TC', sans-serif;
+            background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 50%, #90CAF9 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333333;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(3px 3px at 20px 30px, #4A90E2, transparent),
+                radial-gradient(2px 2px at 40px 70px, #FF6B6B, transparent),
+                radial-gradient(2px 2px at 90px 40px, #FFD93D, transparent),
+                radial-gradient(2px 2px at 130px 80px, #4A90E2, transparent),
+                radial-gradient(3px 3px at 160px 30px, #FF6B6B, transparent);
+            background-repeat: repeat;
+            background-size: 200px 100px;
+            opacity: 0.05;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(74, 144, 226, 0.15);
+            padding: 50px;
+            border: 3px solid #4A90E2;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #4A90E2 0%, #FFD93D 50%, #4A90E2 100%);
+        }
+
+        .header {
             text-align: center;
-            vertical-align: bottom;
-            font-size: 14px;
-            width: 40px;
-            transition: all 0.3s ease;
+            margin-bottom: 50px;
         }
-        .highlight { background-color: #f39c12 !important; }
-        .swap { background-color: #e74c3c !important; }
-        #code {
-            background: #272822;
-            color: #f8f8f2;
-            padding: 10px;
-            border-radius: 5px;
-            overflow-x: auto;
+
+        .title {
+            font-size: 3.5em;
+            font-weight: 800;
+            color: #4A90E2;
+            text-shadow: 0 0 20px rgba(74, 144, 226, 0.3);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            color: #357ABD;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .description {
+            font-size: 1.1em;
+            color: #555555;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        .algorithms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .algorithm-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            border: 2px solid #4A90E2;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            box-shadow: 0 10px 30px rgba(74, 144, 226, 0.1);
+        }
+
+        .algorithm-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(74, 144, 226, 0.05), transparent);
+            transition: left 0.5s;
+        }
+
+        .algorithm-card:hover::before {
+            left: 100%;
+        }
+
+        .algorithm-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(74, 144, 226, 0.2);
+            border-color: #357ABD;
+        }
+
+        .algorithm-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .algorithm-name {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #4A90E2;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(74, 144, 226, 0.3);
+        }
+
+        .algorithm-description {
+            color: #666666;
+            line-height: 1.6;
+            font-size: 1em;
+            margin-bottom: 20px;
+        }
+
+        .algorithm-complexity {
+            background: rgba(74, 144, 226, 0.05);
+            border: 1px solid #4A90E2;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        .complexity-title {
+            color: #4A90E2;
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 0.9em;
+        }
+
+        .complexity-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85em;
+        }
+
+        .complexity-item {
+            text-align: center;
+        }
+
+        .complexity-label {
+            color: #666666;
+            margin-bottom: 5px;
+        }
+
+        .complexity-value {
+            color: #357ABD;
+            font-weight: 600;
+        }
+
+        .features-section {
+            background: #f8f9fa;
+            border: 1px solid #4A90E2;
+            border-radius: 15px;
+            padding: 40px;
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        .features-title {
+            color: #4A90E2;
+            font-size: 2em;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px rgba(74, 144, 226, 0.3);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-item {
+            background: linear-gradient(135deg, #ffffff 0%, #E3F2FD 100%);
+            color: #333333;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(74, 144, 226, 0.1);
+            border: 1px solid #4A90E2;
+        }
+
+        .feature-icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            display: block;
+            color: #4A90E2;
+        }
+
+        .feature-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #357ABD;
+        }
+
+        .feature-description {
+            font-size: 0.9em;
+            opacity: 0.8;
+            line-height: 1.5;
+            color: #555555;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid #4A90E2;
+            color: #666666;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            .title {
+                font-size: 2.5em;
+            }
+
+            .algorithms-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 動畫效果 */
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 10px #DC143C; }
+            50% { text-shadow: 0 0 20px #DC143C, 0 0 30px #DC143C; }
+        }
+
+        .title {
+            animation: glow 3s ease-in-out infinite;
         }
     </style>
 </head>
 <body>
-    <h1>氣泡排序法（Bubble Sort）</h1>
-    <p>氣泡排序是一種簡單的比較式排序演算法，它反覆地在待排序序列中從頭到尾進行多次對比和交換。每次遍歷都會把較大的元素 "冒泡" 到序列的末端，因此最終會將資料按照 <strong>由小到大</strong> 的順序排列。</p>
+    <div class="container">
+        <div class="header">
+            <h1 class="title">🎯 排序算法互動學習平台</h1>
+            <p class="subtitle">Interactive Sorting Algorithms Learning Platform</p>
+            <p class="description">
+                探索各種排序算法的奧秘！通過互動式視覺化模擬器，深入了解每種排序算法的運作原理、時間複雜度和實際應用。
+                無論您是初學者還是進階學習者，這裡都能幫助您掌握排序算法的核心概念。
+            </p>
+        </div>
 
-    <h2>演算法步驟</h2>
-    <ol>
-        <li>從第一個元素開始，逐一比較相鄰的兩個元素。</li>
-        <li>若前者比後者大，則交換兩者位置。</li>
-        <li>繼續對後面的元素進行同樣動作，完成一次遍歷最多可將一個最大元素移到最右端。</li>
-        <li>重複以上過程，忽略已排序好的末端部分，直到整個序列有序。</li>
-    </ol>
+        <div class="algorithms-grid">
+            <a href="bubble.html" class="algorithm-card">
+                <span class="algorithm-icon">🫧</span>
+                <h2 class="algorithm-name">氣泡排序</h2>
+                <p class="algorithm-description">
+                    通過不斷比較相鄰元素並交換位置來排序，簡單直觀但效率較低。
+                </p>
+                <div class="algorithm-complexity">
+                    <div class="complexity-title">時間複雜度</div>
+                    <div class="complexity-info">
+                        <div class="complexity-item">
+                            <div class="complexity-label">最壞</div>
+                            <div class="complexity-value">O(n²)</div>
+                        </div>
+                        <div class="complexity-item">
+                            <div class="complexity-label">平均</div>
+                            <div class="complexity-value">O(n²)</div>
+                        </div>
+                        <div class="complexity-item">
+                            <div class="complexity-label">最佳</div>
+                            <div class="complexity-value">O(n)</div>
+                        </div>
+                    </div>
+                </div>
+            </a>
 
-    <h2 id="demo-title">數字排序動畫示範</h2>
-    <p id="description">下方展示了一組隨機整數如何利用氣泡排序逐步由小到大排列。可使用控制按鈕暫停、步進或重新生成資料，並切換語言閱讀說明。</p>
-    <label for="langSelect" id="langLabel">語言：</label>
-    <select id="langSelect">
-        <option value="zh" selected>中文</option>
-        <option value="en">English</option>
-    </select>
-    <div id="visualization"></div>
-    <button id="startBtn">開始排序</button>
-    <button id="pauseBtn" style="margin-left:10px;">暫停</button>
-    <button id="stepBtn" style="margin-left:10px;">步進</button>
-    <button id="resetBtn" style="margin-left:10px;">重新生成陣列</button>
+            <a href="selection.html" class="algorithm-card">
+                <span class="algorithm-icon">🎯</span>
+                <h2 class="algorithm-name">選擇排序</h2>
+                <p class="algorithm-description">
+                    在未排序部分中找到最小元素，與首位交換，穩定且容易理解。
+                </p>
+                <div class="algorithm-complexity">
+                    <div class="complexity-title">時間複雜度</div>
+                    <div class="complexity-info">
+                        <div class="complexity-item">
+                            <div class="complexity-label">最壞</div>
+                            <div class="complexity-value">O(n²)</div>
+                        </div>
+                        <div class="complexity-item">
+                            <div class="complexity-label">平均</div>
+                            <div class="complexity-value">O(n²)</div>
+                        </div>
+                        <div class="complexity-item">
+                            <div class="complexity-label">最佳</div>
+                            <div class="complexity-value">O(n²)</div>
+                        </div>
+                    </div>
+                </div>
+            </a>
 
-    <h2>程式碼</h2>
-    <pre id="code">
-// 雙迴圈氣泡排序示範，將數字由小到大排序
-// 使用範例：
-// let arr = [34, 7, 23, 32, 5, 62, 14];
-// bubbleSort(arr, visualize);
-function bubbleSort(arr, visualize) {
-    let n = arr.length;
-    let swapped;
-    do {
-        swapped = false;
-        for (let i = 0; i < n - 1; i++) {
-            visualize(i, i + 1);
-            if (arr[i] > arr[i + 1]) {
-                // 交換位置
-                [arr[i], arr[i + 1]] = [arr[i + 1], arr[i]];
-                swapped = true;
-                visualize(i, i + 1, true);
-            }
-        }
-        n--; // 最右邊數值已經就定位
-    } while (swapped);
-}
-    </pre>
+            <a href="insert.html" class="algorithm-card">
+                <span class="algorithm-icon">📥</span>
+                <h2 class="algorithm-name">插入排序</h2>
+                <p class="algorithm-description">
+                    將元素插入已排序部分的正確位置，適合小規模或近乎有序的數據。
+                </p>
+                <div class="algorithm-complexity">
+                    <div class="complexity-title">時間複雜度</div>
+                    <div class="complexity-info">
+                        <div class="complexity-item">
+                            <div class="complexity-label">最壞</div>
+                            <div class="complexity-value">O(n²)</div>
+                        </div>
+                        <div class="complexity-item">
+                            <div class="complexity-label">平均</div>
+                            <div class="complexity-value">O(n²)</div>
+                        </div>
+                        <div class="complexity-item">
+                            <div class="complexity-label">最佳</div>
+                            <div class="complexity-value">O(n)</div>
+                        </div>
+                    </div>
+                </div>
+            </a>
 
-    <h2>應用簡述</h2>
-    <p>氣泡排序屬於穩定排序演算法，實作簡單但在大型數據集上效率較低。以下是常見應用的簡要說明：</p>
-    <ul>
-        <li>教學用途：用於說明基本排序概念和演算法步驟。</li>
-        <li>小型資料集：當資料量很小且開發時間為主要考量時。</li>
-        <li>嵌入式/初級系統：在記憶體受限且程式碼簡潔時。</li>
-    </ul>
+            <a href="merge.html" class="algorithm-card">
+                <span class="algorithm-icon">🔀</span>
+                <h2 class="algorithm-name">合併排序</h2>
+                <p class="algorithm-description">
+                    採用分治策略，將數組分成小塊後合併，穩定且高效。
+                </p>
+                <div class="algorithm-complexity">
+                    <div class="complexity-title">時間複雜度</div>
+                    <div class="complexity-info">
+                        <div class="complexity-item">
+                            <div class="complexity-label">最壞</div>
+                            <div class="complexity-value">O(n log n)</div>
+                        </div>
+                        <div class="complexity-item">
+                            <div class="complexity-label">平均</div>
+                            <div class="complexity-value">O(n log n)</div>
+                        </div>
+                        <div class="complexity-item">
+                            <div class="complexity-label">最佳</div>
+                            <div class="complexity-value">O(n log n)</div>
+                        </div>
+                    </div>
+                </div>
+            </a>
 
-    <script>
-        const container = document.getElementById('visualization');
-        const startBtn = document.getElementById('startBtn');
-        // 一組範例數字，可自行調整或隨機生成
-        let numbers = [34, 7, 23, 32, 5, 62, 14];
-        let bars = [];
+            <a href="quick.html" class="algorithm-card">
+                <span class="algorithm-icon">⚡</span>
+                <h2 class="algorithm-name">快速排序</h2>
+                <p class="algorithm-description">
+                    以樞軸為中心分割數組，平均性能優秀，是實務中最常用的排序算法。
+                </p>
+                <div class="algorithm-complexity">
+                    <div class="complexity-title">時間複雜度</div>
+                    <div class="complexity-info">
+                        <div class="complexity-item">
+                            <div class="complexity-label">最壞</div>
+                            <div class="complexity-value">O(n²)</div>
+                        </div>
+                        <div class="complexity-item">
+                            <div class="complexity-label">平均</div>
+                            <div class="complexity-value">O(n log n)</div>
+                        </div>
+                        <div class="complexity-item">
+                            <div class="complexity-label">最佳</div>
+                            <div class="complexity-value">O(n log n)</div>
+                        </div>
+                    </div>
+                </div>
+            </a>
 
-        function render() {
-            container.innerHTML = '';
-            bars = numbers.map(val => {
-                const div = document.createElement('div');
-                div.className = 'bar';
-                div.style.height = (val * 3 + 20) + 'px'; // 高度依據數值
-                div.textContent = val;
-                container.appendChild(div);
-                return div;
-            });
-        }
+            <a href="heap.html" class="algorithm-card">
+                <span class="algorithm-icon">🏗️</span>
+                <h2 class="algorithm-name">堆疊排序</h2>
+                <p class="algorithm-description">
+                    利用堆積樹結構進行排序，空間效率高，適合大規模數據處理。
+                </p>
+                <div class="algorithm-complexity">
+                    <div class="complexity-title">時間複雜度</div>
+                    <div class="complexity-info">
+                        <div class="complexity-item">
+                            <div class="complexity-label">最壞</div>
+                            <div class="complexity-value">O(n log n)</div>
+                        </div>
+                        <div class="complexity-item">
+                            <div class="complexity-label">平均</div>
+                            <div class="complexity-value">O(n log n)</div>
+                        </div>
+                        <div class="complexity-item">
+                            <div class="complexity-label">最佳</div>
+                            <div class="complexity-value">O(n log n)</div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
 
-        function visualize(i, j, swapped = false) {
-            bars.forEach(b => b.classList.remove('highlight', 'swap'));
-            bars[i].classList.add(swapped ? 'swap' : 'highlight');
-            bars[j].classList.add(swapped ? 'swap' : 'highlight');
-            render();
-        }
+        <div class="features-section">
+            <h2 class="features-title">🎮 互動學習特色</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <span class="feature-icon">👁️</span>
+                    <h3 class="feature-title">視覺化動畫</h3>
+                    <p class="feature-description">
+                        即時觀察排序過程的每一個步驟，通過動畫效果理解算法的運作原理。
+                    </p>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">⚙️</span>
+                    <h3 class="feature-title">自定義控制</h3>
+                    <p class="feature-description">
+                        調整排序速度、輸入自定義數據，或生成隨機數組，完全掌控學習節奏。
+                    </p>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">📊</span>
+                    <h3 class="feature-title">統計追蹤</h3>
+                    <p class="feature-description">
+                        實時顯示比較次數、交換次數等關鍵指標，量化算法的性能表現。
+                    </p>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">📚</span>
+                    <h3 class="feature-title">詳細說明</h3>
+                    <p class="feature-description">
+                        每個算法都配有完整的原理說明、程式碼實現和使用指南。
+                    </p>
+                </div>
+            </div>
+        </div>
 
-        // State for manual step-through
-        let sorting = false;
-        let i = 0, n = numbers.length, swapped = false;
-
-        function nextStep() {
-            if (n <= 1) return;
-            if (i < n - 1) {
-                visualize(i, i+1);
-                if (numbers[i] > numbers[i+1]) {
-                    [numbers[i], numbers[i+1]] = [numbers[i+1], numbers[i]];
-                    swapped = true;
-                    visualize(i, i+1, true);
-                }
-                i++;
-            } else {
-                if (!swapped) {
-                    sorting = false;
-                    return;
-                }
-                n--;
-                i = 0;
-                swapped = false;
-                nextStep();
-            }
-        }
-
-        let intervalId;
-        startBtn.addEventListener('click', () => {
-            if (sorting) return;
-            sorting = true;
-            intervalId = setInterval(() => {
-                nextStep();
-                render();
-                if (!sorting) clearInterval(intervalId);
-            }, 500);
-        });
-        const pauseBtn = document.getElementById('pauseBtn');
-        pauseBtn.addEventListener('click', () => {
-            sorting = false;
-            clearInterval(intervalId);
-        });
-        const stepBtn = document.getElementById('stepBtn');
-        stepBtn.addEventListener('click', () => {
-            if (!sorting) {
-                nextStep();
-                render();
-            }
-        });
-        const resetBtn = document.getElementById('resetBtn');
-        resetBtn.addEventListener('click', () => {
-            numbers = Array.from({length: 7}, () => Math.floor(Math.random()*100));
-            i = 0; n = numbers.length; swapped = false; sorting = false;
-            clearInterval(intervalId);
-            render();
-        });
-
-        // language switcher
-        const langSelect = document.getElementById('langSelect');
-        const langLabel = document.getElementById('langLabel');
-        const demoTitle = document.getElementById('demo-title');
-        const description = document.getElementById('description');
-        function updateLanguage() {
-            if (langSelect.value === 'en') {
-                langLabel.textContent = 'Language:';
-                demoTitle.textContent = 'Numeric Sorting Demo';
-                description.textContent = 'Below you can see a random set of integers being sorted from smallest to largest using bubble sort. Use the controls to pause, step, or reset.';
-                startBtn.textContent = 'Start';
-                pauseBtn.textContent = 'Pause';
-                stepBtn.textContent = 'Step';
-                resetBtn.textContent = 'Reset Array';
-            } else {
-                langLabel.textContent = '語言：';
-                demoTitle.textContent = '數字排序動畫示範';
-                description.textContent = '下方展示了一組隨機整數如何利用氣泡排序逐步由小到大排列。可使用控制按鈕暫停、步進或重新生成資料，並切換語言閱讀說明。';
-                startBtn.textContent = '開始排序';
-                pauseBtn.textContent = '暫停';
-                stepBtn.textContent = '步進';
-                resetBtn.textContent = '重新生成陣列';
-            }
-        }
-        langSelect.addEventListener('change', updateLanguage);
-        updateLanguage();
-
-        render();
-    </script>
+        <div class="footer">
+            <p>© 2024 排序算法互動學習平台 | 設計靈感來自 PERSONA5</p>
+            <p>讓學習算法變得更有趣和直觀！</p>
+        </div>
+    </div>
 </body>
 </html>
