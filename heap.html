@@ -16,14 +16,18 @@
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #EAF4FF 0%, #D1E6FF 35%, #B7D9FF 70%, #A2CDFD 100%);
-            background-size: 400% 400%;
+            background: 
+                radial-gradient(ellipse 800px 400px at 40% 30%, rgba(255, 105, 180, 0.4) 0%, transparent 50%),
+                radial-gradient(ellipse 600px 350px at 60% 50%, rgba(138, 43, 226, 0.3) 0%, transparent 45%),
+                radial-gradient(ellipse 400px 300px at 30% 60%, rgba(75, 0, 130, 0.25) 0%, transparent 50%),
+                linear-gradient(135deg, #0A0015 0%, #1A0B3D 20%, #2D1B5E 40%, #1F0F4D 60%, #0D0520 100%);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+            background-attachment: fixed;
             min-height: 100vh;
             padding: 20px;
             position: relative;
             overflow-x: hidden;
-            animation: backgroundShift 25s ease-in-out infinite;
-            color: #1C3D5A;
+            color: #E0E6FF;
         }
 
         body::before {
@@ -34,10 +38,10 @@
             width: 140%;
             height: 140%;
             background-image: 
-                radial-gradient(3px 3px at 30px 50px, rgba(79, 154, 255, 0.16), transparent),
-                radial-gradient(2px 2px at 120px 90px, rgba(88, 193, 255, 0.12), transparent),
-                radial-gradient(2px 2px at 220px 40px, rgba(139, 197, 255, 0.16), transparent),
-                radial-gradient(2px 2px at 340px 120px, rgba(122, 211, 255, 0.12), transparent);
+                radial-gradient(3px 3px at 30px 50px, rgba(100, 150, 255, 0.16), transparent),
+                radial-gradient(2px 2px at 120px 90px, rgba(120, 180, 255, 0.12), transparent),
+                radial-gradient(2px 2px at 220px 40px, rgba(140, 200, 255, 0.16), transparent),
+                radial-gradient(2px 2px at 340px 120px, rgba(160, 220, 255, 0.12), transparent);
             background-repeat: repeat;
             background-size: 240px 160px;
             opacity: 0.14;
@@ -46,53 +50,76 @@
             animation: drift 30s linear infinite;
         }
 
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                /* Heap/stack layers */
+                linear-gradient(45deg, rgba(100, 150, 255, 0.15) 0%, transparent 30%),
+                linear-gradient(-45deg, rgba(120, 180, 255, 0.12) 0%, transparent 30%),
+                linear-gradient(90deg, rgba(140, 200, 255, 0.10) 0%, transparent 25%),
+                linear-gradient(0deg, rgba(160, 220, 255, 0.08) 0%, transparent 20%),
+                linear-gradient(135deg, rgba(180, 240, 255, 0.06) 0%, transparent 15%);
+            background-size: 200px 200px, 150px 150px, 300px 300px, 250px 250px, 180px 180px;
+            background-position: 0% 0%, 25% 25%, 50% 50%, 75% 75%, 40% 60%;
+            background-repeat: repeat;
+            opacity: 0.5;
+            pointer-events: none;
+            z-index: -1;
+            animation: heapShift 15s ease-in-out infinite;
+        }
+
         .container {
             max-width: 1000px;
             margin: 0 auto;
-            background: rgba(255, 255, 255, 0.94);
+            background: rgba(15, 15, 35, 0.94);
             border-radius: 20px;
-            box-shadow: 0 25px 80px rgba(31, 98, 186, 0.16);
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5);
             padding: 40px;
-            border: 1px solid rgba(74, 144, 226, 0.25);
+            border: 1px solid rgba(100, 150, 255, 0.25);
             backdrop-filter: blur(6px);
         }
 
         .back-link {
             display: inline-block;
             margin-bottom: 16px;
-            color: #1D5D99;
+            color: #A0C4FF;
             text-decoration: none;
             font-weight: 600;
         }
 
         .back-link:hover {
-            color: #144A7C;
+            color: #C7D9FF;
             text-decoration: underline;
         }
 
         h1 {
-            color: #1E5E9D;
+            color: #C7D9FF;
             margin-bottom: 10px;
             text-align: center;
             font-size: 2.5em;
-            text-shadow: 0 0 10px rgba(74, 144, 226, 0.24);
+            text-shadow: 0 0 10px rgba(100, 150, 255, 0.5);
         }
 
         .subtitle {
             text-align: center;
-            color: #24689E;
+            color: #A0C4FF;
             margin-bottom: 30px;
             font-size: 1.1em;
         }
 
         .control-panel {
-            background: linear-gradient(135deg, #F7FBFF 0%, #E6F0FF 100%);
+            background: linear-gradient(135deg, #1E1E3F 0%, #2A2A5E 100%);
             padding: 25px;
             border-radius: 18px;
             margin-bottom: 30px;
-            border-left: 5px solid #4A90E2;
-            border: 1px solid rgba(74, 144, 226, 0.18);
-            box-shadow: 0 10px 30px rgba(74, 144, 226, 0.08);
+            border-left: 5px solid #5C8AE8;
+            border: 1px solid rgba(100, 150, 255, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
         }
 
         .control-group {
@@ -102,7 +129,7 @@
         .control-group label {
             display: block;
             margin-bottom: 8px;
-            color: #1D5D99;
+            color: #C7D9FF;
             font-weight: 600;
             font-size: 0.95em;
         }
@@ -116,20 +143,20 @@
 
         input[type="text"] {
             padding: 10px 15px;
-            border: 2px solid rgba(74, 144, 226, 0.4);
+            border: 2px solid rgba(100, 150, 255, 0.4);
             border-radius: 8px;
             font-size: 1em;
             flex: 1;
             min-width: 200px;
             transition: border-color 0.3s, box-shadow 0.3s;
-            background-color: #FFFFFF;
-            color: #1C3D5A;
+            background-color: #2A2A5E;
+            color: #E0E6FF;
         }
 
         input[type="text"]:focus {
             outline: none;
-            border-color: #145AA4;
-            box-shadow: 0 0 14px rgba(74, 144, 226, 0.25);
+            border-color: #7CC1FF;
+            box-shadow: 0 0 14px rgba(100, 150, 255, 0.5);
         }
 
         button {
@@ -163,55 +190,55 @@
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, #4A90E2 0%, #1E6BB8 100%);
+            background: linear-gradient(135deg, #5C8AE8 0%, #3D6ED1 100%);
             color: #FFFFFF;
-            box-shadow: 0 8px 18px rgba(74, 144, 226, 0.18);
+            box-shadow: 0 8px 18px rgba(92, 138, 232, 0.3);
         }
 
         .btn-primary:hover {
-            background: linear-gradient(135deg, #3B7BC3 0%, #145AA4 100%);
+            background: linear-gradient(135deg, #4B7FDA 0%, #3256B8 100%);
             transform: translateY(-2px);
-            box-shadow: 0 10px 22px rgba(74, 144, 226, 0.28);
+            box-shadow: 0 10px 22px rgba(92, 138, 232, 0.4);
         }
 
         .btn-secondary {
-            background: linear-gradient(135deg, #F8FBFF 0%, #E4EFFE 100%);
-            color: #1E4F7E;
-            border: 1px solid rgba(74, 144, 226, 0.35);
-            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.44);
+            background: linear-gradient(135deg, #2A2A5E 0%, #3A3A7E 100%);
+            color: #C7D9FF;
+            border: 1px solid rgba(100, 150, 255, 0.5);
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
         }
 
         .btn-secondary:hover {
-            background: linear-gradient(135deg, #EDF4FF 0%, #D8E6FF 100%);
+            background: linear-gradient(135deg, #3A3A7E 0%, #4A4A9E 100%);
         }
 
         .btn-success {
-            background: linear-gradient(135deg, #26A69A 0%, #1D8B85 100%);
+            background: linear-gradient(135deg, #4CAF50 0%, #388E3C 100%);
             color: #FFFFFF;
         }
 
         .btn-success:hover {
-            background: linear-gradient(135deg, #1E918B 0%, #176F6A 100%);
+            background: linear-gradient(135deg, #45A049 0%, #2E7D32 100%);
             transform: translateY(-2px);
-            box-shadow: 0 10px 22px rgba(38, 166, 154, 0.24);
+            box-shadow: 0 10px 22px rgba(76, 175, 80, 0.4);
         }
 
         .btn-warning {
-            background: linear-gradient(135deg, #5C8AE8 0%, #3D6ED1 100%);
+            background: linear-gradient(135deg, #7C4DFF 0%, #5E35B1 100%);
             color: #FFFFFF;
         }
 
         .btn-warning:hover {
-            background: linear-gradient(135deg, #4B7FDA 0%, #3256B8 100%);
+            background: linear-gradient(135deg, #6A1B9A 0%, #4A148C 100%);
         }
 
         .btn-danger {
-            background: linear-gradient(135deg, #4B6CA3 0%, #2A4E7D 100%);
+            background: linear-gradient(135deg, #F44336 0%, #D32F2F 100%);
             color: #FFFFFF;
         }
 
         .btn-danger:hover {
-            background: linear-gradient(135deg, #395889 0%, #203F68 100%);
+            background: linear-gradient(135deg, #E53935 0%, #C62828 100%);
         }
 
         .btn-group {
@@ -238,7 +265,7 @@
         }
 
         .visualization {
-            background: linear-gradient(180deg, rgba(232, 245, 255, 0.95) 0%, rgba(210, 230, 255, 0.9) 100%);
+            background: linear-gradient(180deg, rgba(30, 30, 63, 0.95) 0%, rgba(42, 42, 94, 0.9) 100%);
             padding: 40px 20px;
             border-radius: 18px;
             margin-bottom: 30px;
@@ -246,8 +273,8 @@
             display: flex;
             flex-direction: column;
             justify-content: flex-end;
-            border: 1px solid rgba(74, 144, 226, 0.18);
-            box-shadow: inset 0 0 40px rgba(74, 144, 226, 0.06), 0 10px 30px rgba(74, 144, 226, 0.08);
+            border: 1px solid rgba(100, 150, 255, 0.3);
+            box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.3), 0 10px 30px rgba(0, 0, 0, 0.3);
         }
 
         .bars-container {
@@ -259,7 +286,7 @@
         }
 
         .bar {
-            background: linear-gradient(180deg, #7CC1FF 0%, #3B86D7 100%);
+            background: linear-gradient(135deg, #5C8AE8 0%, #7CC1FF 100%);
             border-radius: 10px 10px 4px 4px;
             transition: all 0.35s ease;
             position: relative;
@@ -272,19 +299,19 @@
             font-size: 0.82em;
             padding-top: 8px;
             min-width: 34px;
-            box-shadow: 0 10px 20px rgba(58, 110, 180, 0.18);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
         }
 
         .bar.comparing {
-            background: linear-gradient(180deg, #92E2FF 0%, #4CC2F6 100%);
-            box-shadow: 0 0 24px rgba(76, 194, 246, 0.45);
+            background: linear-gradient(135deg, #E74C3C 0%, #FF6B6B 100%);
+            box-shadow: 0 0 24px rgba(255, 107, 107, 0.6);
             animation: pulse 1.2s infinite;
-            color: #042A4E;
+            color: #FFFFFF;
         }
 
         .bar.sorted {
-            background: linear-gradient(180deg, #7ED7C1 0%, #39A18C 100%);
-            box-shadow: 0 0 18px rgba(62, 153, 129, 0.35);
+            background: linear-gradient(135deg, #27AE60 0%, #2ECC71 100%);
+            box-shadow: 0 0 18px rgba(46, 204, 113, 0.35);
             color: #FFFFFF;
         }
 
@@ -296,7 +323,10 @@
         }
 
         .bar.swapping {
+            background: linear-gradient(135deg, #F39C12 0%, #F1C40F 100%);
+            box-shadow: 0 0 24px rgba(241, 196, 15, 0.6);
             animation: swap 0.5s ease-in-out, shake 0.5s ease-in-out;
+            color: #FFFFFF;
         }
 
         @keyframes swap {
@@ -332,6 +362,21 @@
             100% { transform: translate(30px, -20px); }
         }
 
+        @keyframes heapShift {
+            0% { 
+                background-position: 0% 0%, 25% 25%, 50% 50%, 75% 75%;
+                opacity: 0.2;
+            }
+            50% { 
+                background-position: 10% 10%, 35% 35%, 60% 60%, 85% 85%;
+                opacity: 0.4;
+            }
+            100% { 
+                background-position: 0% 0%, 25% 25%, 50% 50%, 75% 75%;
+                opacity: 0.2;
+            }
+        }
+
         .info-panel {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -340,18 +385,18 @@
         }
 
         .info-box {
-            background: linear-gradient(135deg, #F4FAFF 0%, #E7F1FF 100%);
-            color: #152A4C;
+            background: linear-gradient(135deg, #1E1E3F 0%, #2A2A5E 100%);
+            color: #E0E6FF;
             padding: 22px;
             border-radius: 16px;
             text-align: center;
-            box-shadow: 0 12px 28px rgba(74, 144, 226, 0.08);
-            border: 1px solid rgba(74, 144, 226, 0.18);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(100, 150, 255, 0.3);
         }
 
         .info-label {
             font-size: 0.9em;
-            color: #4A90E2;
+            color: #A0C4FF;
             font-weight: bold;
             margin-bottom: 8px;
         }
@@ -359,23 +404,23 @@
         .info-value {
             font-size: 1.8em;
             font-weight: bold;
-            color: #2E5C8A;
+            color: #C7D9FF;
         }
 
         .code-section {
-            background: linear-gradient(135deg, #F8F9FA 0%, #E9ECEF 100%);
-            color: #333333;
+            background: linear-gradient(135deg, #1A1A2E 0%, #2A2A5E 100%);
+            color: #E0E6FF;
             padding: 25px;
             border-radius: 16px;
             overflow-x: auto;
             margin-top: 30px;
-            border-left: 5px solid #4A90E2;
-            border: 1px solid rgba(74, 144, 226, 0.18);
-            box-shadow: 0 10px 28px rgba(74, 144, 226, 0.08);
+            border-left: 5px solid #5C8AE8;
+            border: 1px solid rgba(100, 150, 255, 0.3);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
         }
 
         .code-section h3 {
-            color: #4A90E2;
+            color: #A0C4FF;
             margin-bottom: 15px;
         }
 
@@ -384,6 +429,65 @@
             font-size: 0.9em;
             line-height: 1.6;
             margin: 0;
+        }
+
+        .trace-section {
+            background: linear-gradient(135deg, rgba(27, 36, 77, 0.95) 0%, rgba(44, 42, 86, 0.95) 100%);
+            color: #E0E6FF;
+            padding: 24px;
+            border-radius: 18px;
+            margin-top: 30px;
+            border-left: 5px solid #7C8CFF;
+            border: 1px solid rgba(100, 150, 255, 0.25);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+        }
+
+        .trace-section h3 {
+            margin: 0 0 14px;
+            color: #A8C7FF;
+            font-size: 1.2em;
+        }
+
+        .trace-section ol {
+            padding-left: 20px;
+            margin: 0;
+            color: #DCE3FF;
+            line-height: 1.8;
+        }
+
+        .trace-section li {
+            margin-bottom: 10px;
+        }
+
+        span[id^="line"] {
+            display: block;
+            padding: 2px 4px;
+            border-left: 3px solid transparent;
+            margin-left: -4px;
+            transition: all 0.3s ease;
+        }
+
+        span[id^="line"].highlight {
+            background: rgba(100, 150, 255, 0.3);
+            border-left-color: #FFD700;
+            box-shadow: inset 0 0 10px rgba(100, 150, 255, 0.2);
+        }
+
+        .trace-section pre {
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .trace-section span {
+            display: block;
+            padding: 2px 0;
+        }
+
+        .trace-section .highlight {
+            background: rgba(255, 255, 0, 0.3);
+            border-left: 3px solid #FFD700;
         }
 
         .status-message {
@@ -395,9 +499,9 @@
         }
 
         .status-message.info {
-            background: rgba(74, 144, 226, 0.12);
-            color: #1E4F7E;
-            border: 1px solid rgba(74, 144, 226, 0.32);
+            background: rgba(100, 150, 255, 0.2);
+            color: #C7D9FF;
+            border: 1px solid rgba(100, 150, 255, 0.5);
         }
 
         .status-message.success {
@@ -413,18 +517,18 @@
         }
 
         .process-section {
-            background: linear-gradient(135deg, #F7FBFF 0%, #E8F2FF 100%);
-            border: 1px solid rgba(74, 144, 226, 0.18);
-            border-left: 6px solid #4A90E2;
+            background: linear-gradient(135deg, #1E1E3F 0%, #2A2A5E 100%);
+            border: 1px solid rgba(100, 150, 255, 0.3);
+            border-left: 6px solid #5C8AE8;
             border-radius: 18px;
             padding: 18px;
             margin-bottom: 24px;
-            box-shadow: 0 10px 24px rgba(74, 144, 226, 0.08);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
         }
 
         .process-section h3 {
             margin: 0 0 12px;
-            color: #4A90E2;
+            color: #A0C4FF;
             font-size: 1.1em;
         }
 
@@ -437,14 +541,14 @@
         }
 
         .process-item {
-            background: linear-gradient(135deg, #FFFFFF 0%, #F5F5F5 100%);
+            background: linear-gradient(135deg, #2A2A5E 0%, #3A3A7E 100%);
             border-radius: 12px;
             padding: 10px 12px;
             font-size: 0.92em;
             line-height: 1.45;
-            color: #333333;
-            border-left: 4px solid #4A90E2;
-            border: 1px solid #E8E8E8;
+            color: #E0E6FF;
+            border-left: 4px solid #5C8AE8;
+            border: 1px solid rgba(100, 150, 255, 0.2);
         }
 
         .process-item.compare {
@@ -473,17 +577,17 @@
         }
 
         .teaching-section {
-            background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);
+            background: rgba(15, 15, 35, 0.95);
             padding: 30px;
             border-radius: 18px;
             margin-top: 40px;
-            border-left: 5px solid #4A90E2;
-            border: 1px solid rgba(74, 144, 226, 0.18);
-            box-shadow: 0 10px 24px rgba(74, 144, 226, 0.08);
+            border-left: 5px solid #5C8AE8;
+            border: 1px solid rgba(100, 150, 255, 0.3);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
         }
 
         .teaching-section h2 {
-            color: #2E5C8A;
+            color: #C7D9FF;
             margin-top: 25px;
             margin-bottom: 15px;
             font-size: 1.5em;
@@ -494,13 +598,13 @@
         }
 
         .teaching-section p {
-            color: #1C3D5A;
+            color: #E0E6FF;
             line-height: 1.8;
             margin-bottom: 12px;
         }
 
         .teaching-section ol, .teaching-section ul {
-            color: #1C3D5A;
+            color: #E0E6FF;
             margin-left: 25px;
             margin-bottom: 15px;
             line-height: 1.8;
@@ -511,13 +615,13 @@
         }
 
         .teaching-content-code {
-            background: linear-gradient(135deg, #F8F9FA 0%, #E9ECEF 100%);
-            color: #333333;
+            background: linear-gradient(135deg, #1A1A2E 0%, #2A2A5E 100%);
+            color: #E0E6FF;
             padding: 20px;
             border-radius: 12px;
             overflow-x: auto;
             margin: 15px 0;
-            border: 1px solid rgba(74, 144, 226, 0.18);
+            border: 1px solid rgba(100, 150, 255, 0.3);
         }
 
         .teaching-content-code pre {
@@ -583,7 +687,9 @@
                 <label>控制按鈕：</label>
                 <div class="btn-group">
                     <button class="btn-success" onclick="startSort()">▶ 開始排序</button>
-                    <button class="btn-warning" onclick="togglePause()">⏸ 暫停</button>
+                    <button class="btn-primary" onclick="prevStep()" id="prevStepBtn" style="display: inline-block;" disabled>⬅ 上一步</button>
+                    <button class="btn-primary" onclick="nextStep()" id="nextStepBtn" style="display: inline-block;" disabled>⏭ 下一步</button>
+                    <button class="btn-warning" id="pauseBtn" onclick="togglePause()">⏸ 暫停</button>
                     <button class="btn-danger" onclick="resetSort()">🔄 重置</button>
                 </div>
             </div>
@@ -591,11 +697,6 @@
 
         <!-- 狀態訊息 -->
         <div id="statusMessage"></div>
-
-        <div class="process-section">
-            <h3>排序過程</h3>
-            <div class="process-log" id="processLog"></div>
-        </div>
 
         <!-- 資訊面板 -->
         <div class="info-panel">
@@ -622,9 +723,45 @@
             <div class="bars-container" id="barsContainer"></div>
         </div>
 
+        <div class="trace-section">
+            <h3>📜 程式碼逐行追蹤</h3>
+            <div id="codeTrace" class="trace-content">
+                <pre><span id="line1">function heapSort(arr) {</span>
+<span id="line2">    let n = arr.length;</span>
+<span id="line3"></span>
+<span id="line4">    // 建堆</span>
+<span id="line5">    for (let i = Math.floor(n / 2) - 1; i &gt;= 0; i--) {</span>
+<span id="line6">        heapify(arr, n, i);</span>
+<span id="line7">    }</span>
+<span id="line8"></span>
+<span id="line9">    // 提取元素</span>
+<span id="line10">    for (let i = n - 1; i &gt; 0; i--) {</span>
+<span id="line11">        [arr[0], arr[i]] = [arr[i], arr[0]];</span>
+<span id="line12">        heapify(arr, i, 0);</span>
+<span id="line13">    }</span>
+<span id="line14"></span>
+<span id="line15">    return arr;</span>
+<span id="line16">}</span>
+<span id="line17"></span>
+<span id="line18">function heapify(arr, n, i) {</span>
+<span id="line19">    let largest = i;</span>
+<span id="line20">    let left = 2 * i + 1;</span>
+<span id="line21">    let right = 2 * i + 2;</span>
+<span id="line22"></span>
+<span id="line23">    if (left &lt; n && arr[left] &gt; arr[largest]) largest = left;</span>
+<span id="line24">    if (right &lt; n && arr[right] &gt; arr[largest]) largest = right;</span>
+<span id="line25"></span>
+<span id="line26">    if (largest !== i) {</span>
+<span id="line27">        [arr[i], arr[largest]] = [arr[largest], arr[i]];</span>
+<span id="line28">        heapify(arr, n, largest);</span>
+<span id="line29">    }</span>
+<span id="line30">}</span></pre>
+            </div>
+        </div>
+
         <!-- 程式碼區域 -->
         <div class="code-section">
-            <h3>📝 JavaScript 實現</h3>
+            <h3>📝 虛擬程式碼</h3>
             <pre>
 function heapSort(arr) {
     let n = arr.length;
@@ -744,6 +881,8 @@ console.log("排序後的陣列: ", sortedArray);</pre>
         let originalArray = [...array];
         let isSorting = false;
         let isPaused = false;
+        let stepRequestResolver = null;
+        let stepRequested = false;
         let compareCount = 0;
         let swapCount = 0;
         let sortedIndices = [];
@@ -755,6 +894,53 @@ console.log("排序後的陣列: ", sortedArray);</pre>
             const labels = ['超快', '極快', '很快', '快速', '較快', '中速', '較慢', '慢速', '很慢', '極慢'];
             document.getElementById('speedLabel').textContent = labels[this.value - 1];
         });
+
+        // 清除程式碼高亮
+        function clearCodeHighlight() {
+            document.querySelectorAll('#codeTrace span').forEach(span => span.classList.remove('highlight'));
+        }
+
+        // 高亮程式碼行
+        function highlightCodeLine(lineId) {
+            clearCodeHighlight();
+            document.getElementById(lineId).classList.add('highlight');
+        }
+
+        function resolveStepRequest() {
+            if (stepRequestResolver) {
+                stepRequestResolver();
+                stepRequestResolver = null;
+            }
+        }
+
+        async function waitForStep() {
+            if (!isPaused) return;
+            if (stepRequested) {
+                stepRequested = false;
+                return;
+            }
+            await new Promise(resolve => {
+                stepRequestResolver = resolve;
+            });
+            stepRequested = false;
+        }
+
+        function nextStep() {
+            if (!isSorting) {
+                showStatus('請先開始排序', 'warning');
+                return;
+            }
+            if (!isPaused) {
+                showStatus('請先暫停排序再使用下一步功能', 'warning');
+                return;
+            }
+            stepRequested = true;
+            resolveStepRequest();
+        }
+
+        function prevStep() {
+            showStatus('上一步功能尚未實作', 'info');
+        }
 
         // 初始化
         function init() {
@@ -863,23 +1049,30 @@ console.log("排序後的陣列: ", sortedArray);</pre>
             isPaused = false;
             document.getElementById('statusLabel').textContent = '排序中...';
             addProcessLog('開始 Heap Sort 排序，共 ' + array.length + ' 個元素', 'done');
+            highlightCodeLine('line1');
+            await delay(getDelay());
             
             const n = array.length;
+            highlightCodeLine('line2');
+            await delay(getDelay());
 
             // 建堆
             addProcessLog('開始建堆階段', 'heapify');
+            highlightCodeLine('line5');
+            await delay(getDelay());
             for (let i = Math.floor(n / 2) - 1; i >= 0; i--) {
                 if (isSorting === false) break;
+                highlightCodeLine('line6');
+                await delay(getDelay());
                 await heapifyWithSteps(n, i);
             }
             addProcessLog('建堆完成', 'done');
 
             // 提取元素
+            highlightCodeLine('line10');
+            await delay(getDelay());
             for (let i = n - 1; i > 0; i--) {
-                while (isPaused && isSorting) {
-                    await delay(100);
-                }
-                
+                await waitForStep();
                 if (isSorting === false) break;
                 
                 // 交換堆頂與最後元素
@@ -888,6 +1081,7 @@ console.log("排序後的陣列: ", sortedArray);</pre>
                 swapCount++;
                 document.getElementById('swapCount').textContent = swapCount;
                 addProcessLog('交換索引 0 與 ' + i + '（' + array[0] + ' ↔ ' + array[i] + '）', 'swap');
+                highlightCodeLine('line11');
                 renderBars();
                 await delay(getDelay());
                 
@@ -895,6 +1089,8 @@ console.log("排序後的陣列: ", sortedArray);</pre>
                 document.getElementById('sortedCount').textContent = sortedIndices.length;
                 
                 // 重新調整堆
+                highlightCodeLine('line12');
+                await delay(getDelay());
                 await heapifyWithSteps(i, 0);
             }
 
@@ -904,14 +1100,25 @@ console.log("排序後的陣列: ", sortedArray);</pre>
             document.getElementById('statusLabel').textContent = '完成！';
             showStatus('✅ 排序完成！比較 ' + compareCount + ' 次，交換 ' + swapCount + ' 次', 'success');
             addProcessLog('排序完成，總比較 ' + compareCount + ' 次、總交換 ' + swapCount + ' 次', 'done');
+            highlightCodeLine('line15');
         }
 
         async function heapifyWithSteps(n, i) {
+            highlightCodeLine('line18');
+            await delay(getDelay());
             let largest = i;
             let left = 2 * i + 1;
             let right = 2 * i + 2;
+            highlightCodeLine('line19');
+            await delay(getDelay());
+            highlightCodeLine('line20');
+            await delay(getDelay());
+            highlightCodeLine('line21');
+            await delay(getDelay());
 
             // 比較左子節點
+            highlightCodeLine('line23');
+            await delay(getDelay());
             if (left < n) {
                 compareCount++;
                 document.getElementById('compareCount').textContent = compareCount;
@@ -925,6 +1132,8 @@ console.log("排序後的陣列: ", sortedArray);</pre>
             }
 
             // 比較右子節點
+            highlightCodeLine('line24');
+            await delay(getDelay());
             if (right < n) {
                 compareCount++;
                 document.getElementById('compareCount').textContent = compareCount;
@@ -937,6 +1146,8 @@ console.log("排序後的陣列: ", sortedArray);</pre>
                 }
             }
 
+            highlightCodeLine('line26');
+            await delay(getDelay());
             if (largest !== i) {
                 // 交換
                 highlightBars([i, largest], 'swapping');
@@ -944,10 +1155,13 @@ console.log("排序後的陣列: ", sortedArray);</pre>
                 swapCount++;
                 document.getElementById('swapCount').textContent = swapCount;
                 addProcessLog('交換索引 ' + i + ' 與 ' + largest + '（' + array[i] + ' ↔ ' + array[largest] + '）', 'swap');
+                highlightCodeLine('line27');
                 renderBars();
                 await delay(getDelay());
                 
                 // 遞歸調整子堆
+                highlightCodeLine('line28');
+                await delay(getDelay());
                 await heapifyWithSteps(n, largest);
             }
         }
@@ -971,8 +1185,17 @@ console.log("排序後的陣列: ", sortedArray);</pre>
             }
             
             isPaused = !isPaused;
+            const nextStepBtn = document.getElementById('nextStepBtn');
+            nextStepBtn.style.display = 'inline-block';
+            nextStepBtn.disabled = !isPaused;
+            const prevStepBtn = document.getElementById('prevStepBtn');
+            prevStepBtn.style.display = 'inline-block';
+            prevStepBtn.disabled = true;
             document.getElementById('statusLabel').textContent = isPaused ? '已暫停' : '排序中...';
             showStatus(isPaused ? '⏸ 已暫停排序' : '▶ 繼續排序', 'info');
+            if (!isPaused) {
+                resolveStepRequest();
+            }
         }
 
         // 重置
@@ -982,6 +1205,10 @@ console.log("排序後的陣列: ", sortedArray);</pre>
             array = [...originalArray];
             init();
             document.getElementById('statusLabel').textContent = '等待中';
+            const prevStepBtn = document.getElementById('prevStepBtn');
+            if (prevStepBtn) prevStepBtn.disabled = true;
+            const nextStepBtn = document.getElementById('nextStepBtn');
+            if (nextStepBtn) nextStepBtn.disabled = true;
             showStatus('已重置為原始陣列', 'info');
             addProcessLog('已重置為初始陣列', 'done');
         }
