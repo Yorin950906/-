@@ -2,7 +2,7 @@
 
 - **學號**：11428238
 - **姓名**：歐建甫
-- **模擬頁面**：[https://jia-yin.github.io/sort_report/](https://yorin950906.github.io/sort_report/)
+- **模擬頁面**：[https://yorin950906.github.io/sort_report/](https://yorin950906.github.io/sort_report/)
 
 ---
 
