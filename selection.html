@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
@@ -58,22 +58,27 @@
             width: 100%;
             height: 100%;
             background-image: 
-                /* Selection pulse effects */
-                radial-gradient(circle 50px at 15% 35%, rgba(255, 100, 100, 0.1), transparent),
-                radial-gradient(circle 40px at 45% 65%, rgba(255, 150, 150, 0.08), transparent),
-                radial-gradient(circle 60px at 75% 25%, rgba(255, 120, 120, 0.12), transparent),
-                radial-gradient(circle 35px at 35% 85%, rgba(255, 180, 180, 0.09), transparent),
-                radial-gradient(circle 45px at 85% 55%, rgba(255, 130, 130, 0.11), transparent);
+                /* Bubble effects */
+                radial-gradient(circle 25px at 10% 20%, rgba(100, 150, 255, 0.15), transparent),
+                radial-gradient(circle 20px at 30% 60%, rgba(120, 180, 255, 0.12), transparent),
+                radial-gradient(circle 30px at 50% 40%, rgba(140, 200, 255, 0.18), transparent),
+                radial-gradient(circle 22px at 70% 80%, rgba(160, 220, 255, 0.14), transparent),
+                radial-gradient(circle 28px at 90% 30%, rgba(180, 240, 255, 0.16), transparent),
+                radial-gradient(circle 18px at 20% 90%, rgba(100, 160, 255, 0.10), transparent),
+                radial-gradient(circle 35px at 60% 10%, rgba(130, 190, 255, 0.20), transparent),
+                radial-gradient(circle 16px at 80% 70%, rgba(150, 210, 255, 0.11), transparent),
+                radial-gradient(circle 24px at 40% 85%, rgba(110, 170, 255, 0.13), transparent),
+                radial-gradient(circle 32px at 15% 50%, rgba(125, 185, 255, 0.17), transparent);
             background-repeat: no-repeat;
             background-size: 100% 100%;
             opacity: 0.6;
             pointer-events: none;
             z-index: -1;
-            animation: selectionPulse 7s ease-in-out infinite;
+            animation: bubbleFloat 12s ease-in-out infinite;
         }
 
         .container {
-            max-width: 1000px;
+            max-width: 1600px;
             margin: 0 auto;
             background: rgba(15, 15, 35, 0.94);
             border-radius: 20px;
@@ -104,6 +109,15 @@
             text-shadow: 0 0 10px rgba(100, 150, 255, 0.5);
         }
 
+        .simulator-title {
+            color: #C7D9FF;
+            margin-bottom: 30px;
+            margin-top: 20px;
+            font-size: 1.8em;
+            font-weight: 700;
+            text-align: center;
+        }
+
         .subtitle {
             text-align: center;
             color: #A0C4FF;
@@ -112,13 +126,27 @@
         }
 
         .control-panel {
-            background: linear-gradient(135deg, #1E1E3F 0%, #2A2A5E 100%);
-            padding: 25px;
-            border-radius: 18px;
-            margin-bottom: 30px;
-            border-left: 5px solid #5C8AE8;
-            border: 1px solid rgba(100, 150, 255, 0.3);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(135deg, rgba(30, 30, 63, 0.95) 0%, rgba(42, 42, 94, 0.95) 100%);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 35px;
+            border: 2px solid rgba(92, 138, 232, 0.3);
+            box-shadow: 
+                0 0 30px rgba(92, 138, 232, 0.1),
+                inset 0 0 50px rgba(0, 0, 0, 0.3),
+                0 12px 36px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(4px);
+            position: relative;
+        }
+
+        .control-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(92, 138, 232, 0.5), transparent);
         }
 
         .control-group {
@@ -191,53 +219,87 @@
         .btn-primary {
             background: linear-gradient(135deg, #5C8AE8 0%, #3D6ED1 100%);
             color: #FFFFFF;
-            box-shadow: 0 8px 18px rgba(92, 138, 232, 0.3);
+            box-shadow: 
+                0 8px 20px rgba(92, 138, 232, 0.35),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .btn-primary:hover {
-            background: linear-gradient(135deg, #4B7FDA 0%, #3256B8 100%);
-            transform: translateY(-2px);
-            box-shadow: 0 10px 22px rgba(92, 138, 232, 0.4);
+            background: linear-gradient(135deg, #6B95F2 0%, #4B7FDA 100%);
+            transform: translateY(-3px);
+            box-shadow: 
+                0 12px 28px rgba(92, 138, 232, 0.45),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
         }
 
         .btn-secondary {
-            background: linear-gradient(135deg, #2A2A5E 0%, #3A3A7E 100%);
+            background: linear-gradient(135deg, rgba(42, 42, 94, 0.9) 0%, rgba(58, 58, 126, 0.9) 100%);
             color: #C7D9FF;
-            border: 1px solid rgba(100, 150, 255, 0.5);
-            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(124, 193, 255, 0.4);
+            box-shadow: 
+                inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+                0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .btn-secondary:hover {
-            background: linear-gradient(135deg, #3A3A7E 0%, #4A4A9E 100%);
+            background: linear-gradient(135deg, rgba(58, 58, 126, 0.95) 0%, rgba(74, 74, 158, 0.95) 100%);
+            border-color: rgba(124, 193, 255, 0.6);
+            box-shadow: 
+                inset 0 0 0 1px rgba(255, 255, 255, 0.15),
+                0 6px 16px rgba(124, 193, 255, 0.2);
         }
 
         .btn-success {
-            background: linear-gradient(135deg, #4CAF50 0%, #388E3C 100%);
+            background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
             color: #FFFFFF;
+            box-shadow: 
+                0 8px 20px rgba(76, 175, 80, 0.35),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .btn-success:hover {
-            background: linear-gradient(135deg, #45A049 0%, #2E7D32 100%);
-            transform: translateY(-2px);
-            box-shadow: 0 10px 22px rgba(76, 175, 80, 0.4);
+            background: linear-gradient(135deg, #66BB6A 0%, #388E3C 100%);
+            transform: translateY(-3px);
+            box-shadow: 
+                0 12px 28px rgba(76, 175, 80, 0.45),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
         }
 
         .btn-warning {
-            background: linear-gradient(135deg, #7C4DFF 0%, #5E35B1 100%);
+            background: linear-gradient(135deg, #FF9800 0%, #E65100 100%);
             color: #FFFFFF;
+            box-shadow: 
+                0 8px 20px rgba(255, 152, 0, 0.35),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .btn-warning:hover {
-            background: linear-gradient(135deg, #6A1B9A 0%, #4A148C 100%);
+            background: linear-gradient(135deg, #FFA726 0%, #D84315 100%);
+            transform: translateY(-3px);
+            box-shadow: 
+                0 12px 28px rgba(255, 152, 0, 0.45),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
         }
 
         .btn-danger {
-            background: linear-gradient(135deg, #F44336 0%, #D32F2F 100%);
+            background: linear-gradient(135deg, #F44336 0%, #C62828 100%);
             color: #FFFFFF;
+            box-shadow: 
+                0 8px 20px rgba(244, 67, 54, 0.35),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .btn-danger:hover {
-            background: linear-gradient(135deg, #E53935 0%, #C62828 100%);
+            background: linear-gradient(135deg, #EF5350 0%, #B71C1C 100%);
+            transform: translateY(-3px);
+            box-shadow: 
+                0 12px 28px rgba(244, 67, 54, 0.45),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
         }
 
         .btn-group {
@@ -258,36 +320,86 @@
         }
 
         .speed-label {
-            color: #1E4F7E;
+            color: #C7D9FF;
             font-weight: 600;
             min-width: 60px;
         }
 
+        .simulator-content-wrapper {
+            display: flex;
+            gap: 35px;
+            margin-bottom: 40px;
+            align-items: stretch;
+        }
+
+        .viz-column {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .sidebar-column {
+            flex: 0;
+            width: 680px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            flex-shrink: 0;
+        }
+
         .visualization {
             background: linear-gradient(180deg, rgba(30, 30, 63, 0.95) 0%, rgba(42, 42, 94, 0.9) 100%);
-            padding: 40px 20px;
-            border-radius: 18px;
-            margin-bottom: 30px;
-            min-height: 350px;
+            padding: 45px 25px;
+            border-radius: 22px;
+            margin-bottom: 0;
+            min-height: 380px;
             display: flex;
             flex-direction: column;
             justify-content: flex-end;
-            border: 1px solid rgba(100, 150, 255, 0.3);
-            box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.3), 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(124, 193, 255, 0.4);
+            box-shadow: 
+                0 0 40px rgba(92, 138, 232, 0.15),
+                inset 0 0 60px rgba(0, 0, 0, 0.4),
+                0 15px 40px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(4px);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .visualization::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(124, 193, 255, 0.5), transparent);
+        }
+
+        .visualization::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(124, 193, 255, 0.3), transparent);
         }
 
         .bars-container {
             display: flex;
             align-items: flex-end;
             justify-content: center;
-            gap: 10px;
-            height: 280px;
+            gap: 8px;
+            height: 300px;
+            position: relative;
+            z-index: 1;
         }
 
         .bar {
-            background: linear-gradient(135deg, #5C8AE8 0%, #7CC1FF 100%);
-            border-radius: 10px 10px 4px 4px;
-            transition: all 0.35s ease;
+            background: linear-gradient(135deg, #E74C3C 0%, #FF6B6B 100%);
+            border-radius: 12px 12px 6px 6px;
+            transition: all 0.35s cubic-bezier(0.4, 0.0, 0.2, 1);
             position: relative;
             display: flex;
             flex-direction: column;
@@ -295,58 +407,85 @@
             align-items: center;
             color: #FFFFFF;
             font-weight: 700;
-            font-size: 0.82em;
+            font-size: 0.75em;
             padding-top: 8px;
-            min-width: 34px;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            min-width: 36px;
+            box-shadow: 
+                0 8px 24px rgba(231, 76, 60, 0.3),
+                0 4px 12px rgba(0, 0, 0, 0.3);
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+        }
+
+        .bar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            border-radius: 12px 12px 0 0;
         }
 
         .bar.comparing {
-            background: linear-gradient(135deg, #E74C3C 0%, #FF6B6B 100%);
-            box-shadow: 0 0 24px rgba(255, 107, 107, 0.6);
-            animation: pulse 1.2s infinite;
+            background: linear-gradient(135deg, #5C8AE8 0%, #7CC1FF 100%);
+            box-shadow: 
+                0 0 32px rgba(124, 193, 255, 0.7),
+                0 8px 24px rgba(92, 138, 232, 0.4);
+            animation: pulse 1.0s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+            filter: drop-shadow(0 0 8px rgba(124, 193, 255, 0.5));
             color: #FFFFFF;
         }
 
         .bar.sorted {
             background: linear-gradient(135deg, #27AE60 0%, #2ECC71 100%);
-            box-shadow: 0 0 18px rgba(46, 204, 113, 0.35);
+            box-shadow: 
+                0 0 24px rgba(46, 204, 113, 0.5),
+                0 8px 20px rgba(39, 174, 96, 0.3);
+            filter: drop-shadow(0 0 6px rgba(46, 204, 113, 0.4));
+            animation: sortComplete 0.6s ease;
             color: #FFFFFF;
         }
 
         .bar.selecting {
-            background: linear-gradient(180deg, #FFD93D 0%, #F4C724 100%);
-            box-shadow: 0 0 24px rgba(255, 217, 61, 0.6);
-            animation: glow 1.3s infinite alternate;
-            color: #FFFFFF;
+            background: linear-gradient(135deg, #F39C12 0%, #F1C40F 100%);
+            box-shadow: 
+                0 0 32px rgba(241, 196, 15, 0.7),
+                0 8px 24px rgba(243, 156, 18, 0.4);
+            animation: glow 1.2s ease-in-out infinite alternate;
+            filter: drop-shadow(0 0 8px rgba(241, 196, 15, 0.6));
+            color: #2C3E50;
         }
 
         .bar.swapping {
-            animation: swap 0.5s ease-in-out, shake 0.5s ease-in-out;
             background: linear-gradient(135deg, #F39C12 0%, #F1C40F 100%);
-            box-shadow: 0 0 24px rgba(241, 196, 15, 0.6);
+            box-shadow: 
+                0 0 32px rgba(241, 196, 15, 0.7),
+                0 8px 24px rgba(243, 156, 18, 0.4);
+            animation: swap 0.5s ease-in-out;
+            filter: drop-shadow(0 0 8px rgba(241, 196, 15, 0.6));
+            color: #2C3E50;
+        }
+
+        @keyframes sortComplete {
+            0% { opacity: 1; filter: brightness(1); }
+            50% { opacity: 0.9; filter: brightness(1.12); }
+            100% { opacity: 1; filter: brightness(1); }
         }
 
         @keyframes swap {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.2); }
+            0%, 100% { opacity: 1; filter: brightness(1); }
+            50% { opacity: 0.88; filter: brightness(1.15); }
         }
 
         @keyframes pulse {
-            0% { opacity: 1; }
-            50% { opacity: 0.7; }
-            100% { opacity: 1; }
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
         }
 
         @keyframes glow {
-            0% { box-shadow: 0 0 20px rgba(90, 124, 236, 0.35); }
-            100% { box-shadow: 0 0 30px rgba(90, 124, 236, 0.55); }
-        }
-
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-5px); }
-            75% { transform: translateX(5px); }
+            0% { box-shadow: 0 0 20px rgba(241, 196, 15, 0.4), 0 8px 20px rgba(243, 156, 18, 0.2); filter: drop-shadow(0 0 6px rgba(241, 196, 15, 0.4)); }
+            100% { box-shadow: 0 0 40px rgba(241, 196, 15, 0.8), 0 8px 28px rgba(243, 156, 18, 0.5); filter: drop-shadow(0 0 12px rgba(241, 196, 15, 0.7)); }
         }
 
         @keyframes backgroundShift {
@@ -360,13 +499,19 @@
             100% { transform: translate(30px, -20px); }
         }
 
-        @keyframes selectionPulse {
-            0% { opacity: 0.4; transform: scale(1); }
-            20% { opacity: 0.7; transform: scale(1.05); }
-            40% { opacity: 0.9; transform: scale(1.1); }
-            60% { opacity: 0.6; transform: scale(1.08); }
-            80% { opacity: 0.8; transform: scale(1.12); }
-            100% { opacity: 0.4; transform: scale(1); }
+        @keyframes bubbleFloat {
+            0% { 
+                transform: translateY(0px) scale(1);
+                opacity: 0.3;
+            }
+            50% { 
+                transform: translateY(-20px) scale(1.1);
+                opacity: 0.5;
+            }
+            100% { 
+                transform: translateY(0px) scale(1);
+                opacity: 0.3;
+            }
         }
 
         .info-panel {
@@ -377,13 +522,37 @@
         }
 
         .info-box {
-            background: linear-gradient(135deg, #1E1E3F 0%, #2A2A5E 100%);
-            color: #E0E6FF;
-            padding: 22px;
-            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(30, 30, 63, 0.95) 0%, rgba(42, 42, 94, 0.95) 100%);
+            color: #DCE3FF;
+            padding: 25px;
+            border-radius: 18px;
             text-align: center;
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
-            border: 1px solid rgba(100, 150, 255, 0.3);
+            box-shadow: 
+                0 0 25px rgba(92, 138, 232, 0.1),
+                inset 0 0 40px rgba(0, 0, 0, 0.2),
+                0 8px 24px rgba(0, 0, 0, 0.25);
+            border: 2px solid rgba(124, 193, 255, 0.3);
+            backdrop-filter: blur(4px);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .info-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(124, 193, 255, 0.4), transparent);
+        }
+
+        .info-box:hover {
+            transform: translateY(-4px);
+            box-shadow: 
+                0 0 35px rgba(92, 138, 232, 0.2),
+                inset 0 0 40px rgba(0, 0, 0, 0.2),
+                0 12px 32px rgba(0, 0, 0, 0.35);
         }
 
         .info-label {
@@ -400,44 +569,104 @@
         }
 
         .code-section {
-            background: linear-gradient(135deg, #1A1A2E 0%, #2A2A5E 100%);
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.95) 0%, rgba(42, 42, 86, 0.95) 100%);
             color: #E0E6FF;
-            padding: 25px;
-            border-radius: 16px;
+            padding: 28px;
+            border-radius: 18px;
             overflow-x: auto;
-            margin-top: 30px;
-            border-left: 5px solid #5C8AE8;
-            border: 1px solid rgba(100, 150, 255, 0.3);
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+            margin-top: 0;
+            border: 2px solid rgba(124, 193, 255, 0.3);
+            box-shadow: 
+                0 0 30px rgba(92, 138, 232, 0.1),
+                inset 0 0 50px rgba(0, 0, 0, 0.3),
+                0 10px 30px rgba(0, 0, 0, 0.3);
+            max-height: 320px;
+            overflow-y: auto;
+            width: 100%;
+            backdrop-filter: blur(4px);
+            position: relative;
+        }
+
+        .code-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(124, 193, 255, 0.4), transparent);
         }
 
         .code-section h3 {
-            color: #A0C4FF;
-            margin-bottom: 15px;
+            color: #A8D5FF;
+            margin-bottom: 18px;
+            font-size: 1.15em;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .code-section h3::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: linear-gradient(180deg, #7CC1FF 0%, #5C8AE8 100%);
+            border-radius: 2px;
         }
 
         .code-section pre {
             font-family: 'Courier New', monospace;
             font-size: 0.9em;
-            line-height: 1.6;
+            line-height: 1.0;
             margin: 0;
         }
 
         .trace-section {
-            background: linear-gradient(135deg, rgba(27, 36, 77, 0.95) 0%, rgba(44, 42, 86, 0.95) 100%);
-            color: #E0E6FF;
-            padding: 24px;
+            background: linear-gradient(135deg, rgba(27, 36, 77, 0.95) 0%, rgba(44, 54, 98, 0.95) 100%);
+            color: #DCE3FF;
+            padding: 22px;
             border-radius: 18px;
-            margin-top: 30px;
-            border-left: 5px solid #7C8CFF;
-            border: 1px solid rgba(100, 150, 255, 0.25);
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+            margin-top: 0;
+            margin-bottom: 0;
+            border: 2px solid rgba(124, 193, 255, 0.3);
+            box-shadow: 
+                0 0 30px rgba(123, 140, 255, 0.1),
+                inset 0 0 40px rgba(0, 0, 0, 0.2),
+                0 8px 24px rgba(0, 0, 0, 0.25);
+            max-height: 250px;
+            overflow-y: auto;
+            width: 100%;
+            backdrop-filter: blur(4px);
+            position: relative;
+        }
+
+        .trace-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(123, 140, 255, 0.4), transparent);
         }
 
         .trace-section h3 {
-            margin: 0 0 14px;
-            color: #A8C7FF;
-            font-size: 1.2em;
+            margin: 0 0 16px;
+            color: #B8D4FF;
+            font-size: 1.15em;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .trace-section h3::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: linear-gradient(180deg, #9AB0FF 0%, #7C8CFF 100%);
+            border-radius: 2px;
         }
 
         .trace-section ol {
@@ -451,35 +680,62 @@
             margin-bottom: 10px;
         }
 
-        span[id^="line"] {
-            display: block;
-            padding: 2px 4px;
-            border-left: 3px solid transparent;
-            margin-left: -4px;
-            transition: all 0.3s ease;
-        }
-
-        span[id^="line"].highlight {
-            background: rgba(100, 150, 255, 0.3);
-            border-left-color: #FFD700;
-            box-shadow: inset 0 0 10px rgba(100, 150, 255, 0.2);
-        }
-
         .trace-section pre {
             font-family: 'Courier New', monospace;
             font-size: 0.9em;
             line-height: 1.6;
             margin: 0;
+            background: rgba(10, 10, 30, 0.6);
+            padding: 15px;
+            border-radius: 10px;
+            overflow-x: auto;
         }
 
-        .trace-section span {
+        .trace-content {
+            background: rgba(15, 20, 50, 0.7);
+            padding: 14px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.88em;
+            line-height: 1.5;
+            min-height: 45px;
+            color: #D8E0FF;
+            border-left: 3px solid rgba(123, 140, 255, 0.6);
+            transition: all 0.3s ease;
+        }
+
+        .trace-line {
+            padding: 5px 10px;
+            margin: 3px 0;
+            border-left: 3px solid transparent;
+            border-radius: 4px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: transparent;
+        }
+
+        .trace-line.current {
+            background: linear-gradient(90deg, rgba(100, 150, 255, 0.25) 0%, transparent 100%);
+            border-left-color: #FFD700;
+            padding-left: 14px;
+            box-shadow: inset 0 0 12px rgba(100, 150, 255, 0.15);
+        }
+
+        span[id^="line"], span[id^="trace"] {
             display: block;
-            padding: 2px 0;
+            padding: 2px 4px;
+            border-left: 3px solid transparent;
+            margin-left: -4px;
+            margin-bottom: 0px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            line-height: 1.0;
+            border-radius: 3px;
         }
 
-        .trace-section .highlight {
-            background: rgba(255, 255, 0, 0.3);
-            border-left: 3px solid #FFD700;
+        span[id^="line"].highlight, span[id^="trace"].highlight {
+            background: linear-gradient(90deg, rgba(100, 150, 255, 0.3) 0%, transparent 100%);
+            border-left-color: #FFD700;
+            box-shadow: inset 0 0 12px rgba(100, 150, 255, 0.15);
+            padding-left: 8px;
         }
 
         .status-message {
@@ -497,75 +753,15 @@
         }
 
         .status-message.success {
-            background: rgba(126, 215, 193, 0.14);
-            color: #1D6D65;
-            border: 1px solid rgba(62, 153, 129, 0.45);
+            background: rgba(126, 215, 193, 0.2);
+            color: #B2DFDB;
+            border: 1px solid rgba(62, 153, 129, 0.5);
         }
 
         .status-message.warning {
-            background: rgba(76, 194, 246, 0.14);
-            color: #1D6D9A;
-            border: 1px solid rgba(76, 194, 246, 0.35);
-        }
-
-        .process-section {
-            background: linear-gradient(135deg, #1E1E3F 0%, #2A2A5E 100%);
-            border: 1px solid rgba(100, 150, 255, 0.3);
-            border-left: 6px solid #5C8AE8;
-            border-radius: 18px;
-            padding: 18px;
-            margin-bottom: 24px;
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
-        }
-
-        .process-section h3 {
-            margin: 0 0 12px;
-            color: #A0C4FF;
-            font-size: 1.1em;
-        }
-
-        .process-log {
-            max-height: 210px;
-            overflow-y: auto;
-            display: grid;
-            gap: 8px;
-            padding-right: 4px;
-        }
-
-        .process-item {
-            background: linear-gradient(135deg, #2A2A5E 0%, #3A3A7E 100%);
-            border-radius: 12px;
-            padding: 10px 12px;
-            font-size: 0.92em;
-            line-height: 1.45;
-            color: #E0E6FF;
-            border-left: 4px solid #5C8AE8;
-            border: 1px solid rgba(100, 150, 255, 0.2);
-        }
-
-        .process-item.compare {
-            border-left-color: #4CC2F6;
-            animation: fadeIn 0.5s ease;
-        }
-
-        .process-item.swap {
-            border-left-color: #6F7CEC;
-            animation: fadeIn 0.5s ease;
-        }
-
-        .process-item.select {
-            border-left-color: #9A94FF;
-            animation: fadeIn 0.5s ease;
-        }
-
-        .process-item.done {
-            border-left-color: #7ED7C1;
-            animation: fadeIn 0.5s ease;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+            background: rgba(76, 194, 246, 0.2);
+            color: #B3E5FC;
+            border: 1px solid rgba(76, 194, 246, 0.5);
         }
 
         .teaching-section {
@@ -573,9 +769,9 @@
             padding: 30px;
             border-radius: 18px;
             margin-top: 40px;
-            border-left: 5px solid #4A90E2;
-            border: 1px solid rgba(74, 144, 226, 0.18);
-            box-shadow: 0 10px 24px rgba(74, 144, 226, 0.08);
+            border-left: 5px solid #5C8AE8;
+            border: 1px solid rgba(100, 150, 255, 0.3);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
         }
 
         .teaching-section h2 {
@@ -710,15 +906,25 @@
             </div>
         </div>
 
-        <!-- 視覺化區域 -->
-        <div class="visualization">
-            <div class="bars-container" id="barsContainer"></div>
-        </div>
+        <!-- 視覺化區域與右側欄 -->
+        <div class="simulator-content-wrapper">
+            <div class="viz-column">
+                <div class="visualization">
+                    <div class="bars-container" id="barsContainer"></div>
+                </div>
+            </div>
+            <div class="sidebar-column">
+                <div class="trace-section">
+                    <h3>📜 程式碼逐行追蹤</h3>
+                    <div id="codeTrace" class="trace-content">
+                        <div class="trace-line">等待開始排序...</div>
+                    </div>
+                </div>
 
-        <div class="trace-section">
-            <h3>📜 程式碼逐行追蹤</h3>
-            <div id="codeTrace" class="trace-content">
-                <pre><span id="line1">function selectionSort(arr) {</span>
+                <!-- 虛擬程式碼 -->
+                <div class="code-section">
+                    <h3>📝 虛擬程式碼</h3>
+                    <pre><span id="line1">function selectionSort(arr) {</span>
 <span id="line2">    let n = arr.length;</span>
 <span id="line3"></span>
 <span id="line4">    for (let i = 0; i &lt; n - 1; i++) {</span>
@@ -739,99 +945,36 @@
 <span id="line19"></span>
 <span id="line20">    return arr;</span>
 <span id="line21">}</span></pre>
+                </div>
             </div>
         </div>
 
-        <!-- 程式碼區域 -->
-        <div class="info-panel">
-            <div class="info-box">
-                <div class="info-label">比較次數</div>
-                <div class="info-value" id="compareCount">0</div>
-            </div>
-            <div class="info-box">
-                <div class="info-label">交換次數</div>
-                <div class="info-value" id="swapCount">0</div>
-            </div>
-            <div class="info-box">
-                <div class="info-label">已排序元素</div>
-                <div class="info-value" id="sortedCount">0</div>
-            </div>
-            <div class="info-box">
-                <div class="info-label">當前狀態</div>
-                <div class="info-value" id="statusLabel">等待中</div>
-            </div>
-        </div>
-
-        <!-- 視覺化區域 -->
-        <div class="visualization">
-            <div class="bars-container" id="barsContainer"></div>
-        </div>
-
-        <!-- 程式碼區域 -->
-        <div class="code-section">
-            <h3>📝 JavaScript 實現</h3>
-            <pre>
-function selectionSort(arr) {
-    let n = arr.length;
-    
-    for (let i = 0; i < n - 1; i++) {
-        let minIdx = i;
-        
-        for (let j = i + 1; j < n; j++) {
-            if (arr[j] < arr[minIdx]) {
-                minIdx = j;
-            }
-        }
-        
-        if (minIdx !== i) {
-            let temp = arr[i];
-            arr[i] = arr[minIdx];
-            arr[minIdx] = temp;
-        }
-    }
-    
-    return arr;
-}</pre>
-        </div>
-
-        <div class="trace-section">
-            <h3>📜 程式碼逐行追蹤</h3>
-            <ol>
-                <li>初始化陣列與變數，並渲染初始柱狀圖。</li>
-                <li>開始排序後，依序比較相鄰元素並更新比較次數。</li>
-                <li>若元素需要交換，執行資料交換並更新交換次數。</li>
-                <li>已排序元素會標記為綠色，繼續比較剩餘未排序元素。</li>
-                <li>排序完成後顯示最終結果與統計資訊。</li>
-            </ol>
-        </div>
-
-        <!-- 教學內容 -->
         <div class="teaching-section">
             <h2>📚 操作原理</h2>
-            <p>選擇排序法是一種簡單的排序演算法。它會在未排序的部分中找到最小（或最大）的元素，然後將其與未排序部分的首個元素交換位置。</p>
+            <p>選擇排序法每一輪會從「尚未排序」的區間中找出最小值，並把它放到當前輪次的起始位置。</p>
             <p>主要步驟如下：</p>
             <ol>
-                <li>從陣列的第一個元素開始，假設它是當前最小元素。</li>
-                <li>在未排序的部分中尋找最小元素。</li>
-                <li>將找到的最小元素與當前位置的元素交換。</li>
-                <li>重複步驟 1-3，直到整個陣列排序完成。</li>
+                <li>將第 i 個位置視為「本輪要放最小值的位置」。</li>
+                <li>從 i+1 到結尾掃描，持續更新最小值索引。</li>
+                <li>掃描完成後，若最小值索引不是 i，則交換兩者。</li>
+                <li>i 往後移動一格，重複上述流程直到排序完成。</li>
             </ol>
 
             <h2>⏱️ 時間與空間複雜度</h2>
-            <p>選擇排序法的時間與空間複雜度如下：</p>
+            <p>選擇排序法的複雜度如下：</p>
             <ul>
                 <li><strong>時間複雜度：</strong>
                     <ul>
-                        <li>最壞情況 (Worst Case)：O(n²)</li>
-                        <li>平均情況 (Average Case)：O(n²)</li>
-                        <li>最佳情況 (Best Case)：O(n²)</li>
+                        <li>最壞情況：O(n^2)</li>
+                        <li>平均情況：O(n^2)</li>
+                        <li>最佳情況：O(n^2)</li>
                     </ul>
                 </li>
-                <li><strong>空間複雜度：</strong>O(1)（原地排序演算法）</li>
+                <li><strong>空間複雜度：</strong>O(1)</li>
             </ul>
 
             <h2>📋 完整程式碼</h2>
-            <p>以下是使用 JavaScript 實現選擇排序法的完整程式碼：</p>
+            <p>以下是 JavaScript 的選擇排序實作：</p>
             <div class="teaching-content-code">
                 <pre>
 function selectionSort(arr) {
@@ -850,31 +993,23 @@ function selectionSort(arr) {
         }
     }
     return arr;
-}
-
-// 測試選擇排序法
-let array = [64, 34, 25, 12, 22, 11, 90];
-console.log("排序前的陣列: ", array);
-let sortedArray = selectionSort(array);
-console.log("排序後的陣列: ", sortedArray);</pre>
+}</pre>
             </div>
 
             <h2>✅ 範例輸出</h2>
-            <p>執行程式碼後，您應該會看到以下輸出：</p>
             <div class="teaching-content-code">
                 <pre>
-排序前的陣列: [64, 34, 25, 12, 22, 11, 90]
-排序後的陣列: [11, 12, 22, 25, 34, 64, 90]</pre>
+輸入: [64, 34, 25, 12, 22, 11, 90]
+輸出: [11, 12, 22, 25, 34, 64, 90]</pre>
             </div>
 
             <h2>💡 使用方式</h2>
-            <p>您可以按照以下步驟使用此模擬器：</p>
             <ol>
-                <li>在上方的輸入框中輸入數字（用逗號分隔），或點擊「隨機生成」按鈕。</li>
-                <li>調整排序速度滑桿以改變動畫速度。</li>
-                <li>點擊「開始排序」按鈕開始觀看排序過程。</li>
-                <li>使用「暫停」按鈕暫停排序，使用「重置」按鈕回到初始狀態。</li>
-                <li>觀察上方的統計資訊面板，查看比較次數和交換次數。</li>
+                <li>輸入要排序的數字（逗號分隔），或點擊「隨機生成」。</li>
+                <li>調整速度滑桿觀察不同播放節奏。</li>
+                <li>點擊「開始排序」觀看每一輪最小值選取。</li>
+                <li>可用「暫停 / 上一步 / 下一步」逐步觀察流程。</li>
+                <li>查看上方統計資訊比較次數與交換次數。</li>
             </ol>
         </div>
     </div>
@@ -889,24 +1024,85 @@ console.log("排序後的陣列: ", sortedArray);</pre>
         let compareCount = 0;
         let swapCount = 0;
         let sortedIndices = [];
+        let pendingIndices = [];
+        let activeIndices = [];
+        let activeBarClass = 'selecting';
         let processStep = 0;
+        let stepHistory = [];
+        let stepHistoryIndex = -1;
+        let isApplyingSnapshot = false;
 
         // 更新速度標籤
         document.getElementById('speedSlider').addEventListener('input', function() {
             const speed = [10, 9, 8, 7, 6, 5, 4, 3, 2, 1][this.value - 1];
-            const labels = ['超快', '極快', '很快', '快速', '較快', '中速', '較慢', '慢速', '很慢', '極慢'];
+            const labels = ['最慢', '很慢', '偏慢', '稍慢', '中速', '稍快', '偏快', '很快', '極快', '最快'];
             document.getElementById('speedLabel').textContent = labels[this.value - 1];
         });
 
         // 清除程式碼高亮
         function clearCodeHighlight() {
-            document.querySelectorAll('#codeTrace span').forEach(span => span.classList.remove('highlight'));
+            document.querySelectorAll('span[id^="line"]').forEach(span => span.classList.remove('highlight'));
         }
 
         // 高亮程式碼行
         function highlightCodeLine(lineId) {
             clearCodeHighlight();
-            document.getElementById(lineId).classList.add('highlight');
+            const lineSpan = document.getElementById(lineId);
+            if (!lineSpan) return;
+            lineSpan.classList.add('highlight');
+
+            const traceContent = document.getElementById('codeTrace');
+            if (traceContent) {
+                traceContent.innerHTML = `<div class="trace-line current">${lineSpan.textContent}</div>`;
+            }
+
+            if (isSorting && !isApplyingSnapshot) {
+                recordStepSnapshot(lineId);
+            }
+        }
+
+        function recordStepSnapshot(lineId) {
+            if (stepHistoryIndex < stepHistory.length - 1) {
+                stepHistory = stepHistory.slice(0, stepHistoryIndex + 1);
+            }
+
+            stepHistory.push({
+                array: [...array],
+                compareCount,
+                swapCount,
+                sortedIndices: [...sortedIndices],
+                pendingIndices: [...pendingIndices],
+                activeIndices: [...activeIndices],
+                activeBarClass,
+                lineId
+            });
+            stepHistoryIndex = stepHistory.length - 1;
+
+            if (isPaused) {
+                const prevStepBtn = document.getElementById('prevStepBtn');
+                if (prevStepBtn) prevStepBtn.disabled = stepHistoryIndex <= 0;
+                const nextStepBtn = document.getElementById('nextStepBtn');
+                if (nextStepBtn) nextStepBtn.disabled = false;
+            }
+        }
+
+        function applyStepSnapshot(snapshot) {
+            isApplyingSnapshot = true;
+            array = [...snapshot.array];
+            compareCount = snapshot.compareCount;
+            swapCount = snapshot.swapCount;
+            sortedIndices = [...snapshot.sortedIndices];
+            pendingIndices = [...snapshot.pendingIndices];
+            activeIndices = [...snapshot.activeIndices];
+            activeBarClass = snapshot.activeBarClass;
+
+            document.getElementById('compareCount').textContent = compareCount;
+            document.getElementById('swapCount').textContent = swapCount;
+            document.getElementById('sortedCount').textContent = sortedIndices.length;
+
+            renderBars();
+            highlightCodeLine(snapshot.lineId);
+            isApplyingSnapshot = false;
         }
 
         function resolveStepRequest() {
@@ -930,19 +1126,46 @@ console.log("排序後的陣列: ", sortedArray);</pre>
 
         function nextStep() {
             if (!isSorting) {
-                showStatus('請先開始排序', 'warning');
+                startSort(true);
+                stepRequested = true;
+                resolveStepRequest();
                 return;
             }
             if (!isPaused) {
-                showStatus('請先暫停排序再使用下一步功能', 'warning');
+                showStatus('請先按下暫停再使用下一步。', 'warning');
                 return;
             }
+
+            if (stepHistoryIndex < stepHistory.length - 1) {
+                stepHistoryIndex++;
+                applyStepSnapshot(stepHistory[stepHistoryIndex]);
+                document.getElementById('prevStepBtn').disabled = stepHistoryIndex <= 0;
+                document.getElementById('nextStepBtn').disabled = false;
+                return;
+            }
+
             stepRequested = true;
             resolveStepRequest();
         }
 
         function prevStep() {
-            showStatus('上一步功能尚未實作', 'info');
+            if (!isSorting) {
+                showStatus('尚未開始排序。', 'warning');
+                return;
+            }
+            if (!isPaused) {
+                showStatus('請先按下暫停再使用上一步。', 'warning');
+                return;
+            }
+            if (stepHistoryIndex <= 0) {
+                showStatus('已經是第一步。', 'info');
+                return;
+            }
+
+            stepHistoryIndex--;
+            applyStepSnapshot(stepHistory[stepHistoryIndex]);
+            document.getElementById('prevStepBtn').disabled = stepHistoryIndex <= 0;
+            document.getElementById('nextStepBtn').disabled = false;
         }
 
         // 初始化
@@ -950,22 +1173,45 @@ console.log("排序後的陣列: ", sortedArray);</pre>
             compareCount = 0;
             swapCount = 0;
             sortedIndices = [];
+            pendingIndices = [];
+            activeIndices = [];
+            activeBarClass = 'selecting';
             processStep = 0;
+            stepHistory = [];
+            stepHistoryIndex = -1;
             document.getElementById('compareCount').textContent = '0';
             document.getElementById('swapCount').textContent = '0';
             document.getElementById('sortedCount').textContent = '0';
             document.getElementById('statusMessage').innerHTML = '';
-            document.getElementById('processLog').innerHTML = '';
+            const codeTrace = document.getElementById('codeTrace');
+            if (codeTrace) {
+                codeTrace.innerHTML = '<div class="trace-line">等待開始排序...</div>';
+            }
+            const processLog = document.getElementById('processLog');
+            if (processLog) {
+                processLog.innerHTML = '';
+            }
+            const prevStepBtn = document.getElementById('prevStepBtn');
+            if (prevStepBtn) {
+                prevStepBtn.style.display = 'inline-block';
+                prevStepBtn.disabled = true;
+            }
+            const nextStepBtn = document.getElementById('nextStepBtn');
+            if (nextStepBtn) {
+                nextStepBtn.style.display = 'inline-block';
+                nextStepBtn.disabled = false;
+            }
             renderBars();
-            addProcessLog('已初始化陣列，等待開始排序', 'done');
+            addProcessLog('初始化完成，等待開始排序。', 'done');
         }
 
         function addProcessLog(message, type = 'done') {
             const log = document.getElementById('processLog');
+            if (!log) return;
             const item = document.createElement('div');
             processStep++;
             item.className = 'process-item ' + type;
-            item.textContent = '步驟 ' + processStep + '：' + message;
+            item.textContent = '步驟 ' + processStep + ': ' + message;
             log.appendChild(item);
 
             if (log.children.length > 180) {
@@ -987,13 +1233,13 @@ console.log("排序後的陣列: ", sortedArray);</pre>
                 array = numbers;
                 originalArray = [...array];
                 init();
-                showStatus('陣列已載入，共 ' + array.length + ' 個元素', 'info');
+                showStatus('已載入 ' + array.length + ' 個數字。', 'info');
             } else {
-                showStatus('輸入內容無效，請輸入正確的數字', 'warning');
+                showStatus('請輸入有效的正整數，以逗號分隔。', 'warning');
             }
         }
 
-        // 生成隨機陣列
+        // 隨機產生陣列
         function generateRandom() {
             const length = Math.floor(Math.random() * 8) + 5; // 5-12 個元素
             array = [];
@@ -1003,7 +1249,7 @@ console.log("排序後的陣列: ", sortedArray);</pre>
             originalArray = [...array];
             init();
             document.getElementById('arrayInput').value = array.join(', ');
-            showStatus('已生成隨機陣列，共 ' + array.length + ' 個元素', 'info');
+            showStatus('已隨機產生 ' + array.length + ' 個數字。', 'info');
         }
 
         // 渲染柱狀圖
@@ -1022,12 +1268,21 @@ console.log("排序後的陣列: ", sortedArray);</pre>
                 bar.style.width = barWidth + 'px';
                 bar.textContent = value;
                 
-                if (sortedIndices.includes(index)) {
+                if (activeIndices.includes(index)) {
+                    bar.classList.add(activeBarClass);
+                } else if (pendingIndices.includes(index)) {
+                    bar.classList.add('comparing');
+                } else if (sortedIndices.includes(index)) {
                     bar.classList.add('sorted');
                 }
                 
                 container.appendChild(bar);
             });
+        }
+
+        function buildRange(start, end) {
+            if (end < start) return [];
+            return Array.from({ length: end - start + 1 }, (_, offset) => start + offset);
         }
 
         // 顯示狀態訊息
@@ -1037,7 +1292,7 @@ console.log("排序後的陣列: ", sortedArray);</pre>
             statusDiv.textContent = message;
         }
 
-        // 獲取延遲時間
+        // 取得延遲時間
         function getDelay() {
             const speed = document.getElementById('speedSlider').value;
             const delays = [500, 400, 300, 250, 200, 150, 100, 60, 30, 10];
@@ -1045,13 +1300,31 @@ console.log("排序後的陣列: ", sortedArray);</pre>
         }
 
         // 開始排序
-        async function startSort() {
+        async function startSort(startPaused = false) {
             if (isSorting) return;
             
             isSorting = true;
-            isPaused = false;
-            document.getElementById('statusLabel').textContent = '排序中...';
-            addProcessLog('開始 Selection Sort 排序，共 ' + array.length + ' 個元素', 'done');
+            isPaused = startPaused;
+            stepHistory = [];
+            stepHistoryIndex = -1;
+            sortedIndices = [];
+            pendingIndices = [];
+            activeIndices = [];
+            activeBarClass = 'selecting';
+            document.getElementById('statusLabel').textContent = isPaused ? '已暫停' : '排序中...';
+            addProcessLog('開始 Selection Sort，資料筆數：' + array.length + '。', 'done');
+            const pauseBtn = document.getElementById('pauseBtn');
+            pauseBtn.textContent = isPaused ? '▶ 繼續' : '⏸ 暫停';
+            const nextStepBtn = document.getElementById('nextStepBtn');
+            if (nextStepBtn) {
+                nextStepBtn.style.display = 'inline-block';
+                nextStepBtn.disabled = !isPaused;
+            }
+            const prevStepBtn = document.getElementById('prevStepBtn');
+            if (prevStepBtn) {
+                prevStepBtn.style.display = 'inline-block';
+                prevStepBtn.disabled = true;
+            }
             highlightCodeLine('line1');
             await delay(getDelay());
             
@@ -1060,13 +1333,14 @@ console.log("排序後的陣列: ", sortedArray);</pre>
             await delay(getDelay());
 
             for (let i = 0; i < n - 1; i++) {
-                await waitForStep();
-                if (!isSorting) break;
-                
                 if (isSorting === false) break;
                 
                 let minIdx = i;
-                addProcessLog('開始第 ' + (i + 1) + ' 輪選擇，尋找索引 ' + i + ' 之後的最小元素', 'select');
+                pendingIndices = buildRange(i, n - 1);
+                activeIndices = [i];
+                activeBarClass = 'selecting';
+                renderBars();
+                addProcessLog('第 ' + (i + 1) + ' 輪：先假設位置 ' + i + ' 為最小值。', 'select');
                 highlightBars([i], 'selecting');
                 highlightCodeLine('line4');
                 await delay(getDelay());
@@ -1074,16 +1348,13 @@ console.log("排序後的陣列: ", sortedArray);</pre>
                 await delay(getDelay());
                 
                 for (let j = i + 1; j < n; j++) {
-                    await waitForStep();
-                    if (!isSorting) break;
-                    
                     if (isSorting === false) break;
                     
                     compareCount++;
                     document.getElementById('compareCount').textContent = compareCount;
-                    addProcessLog('比較索引 ' + j + '（' + array[j] + '）與當前最小值索引 ' + minIdx + '（' + array[minIdx] + '）', 'compare');
+                    addProcessLog('比較 index ' + j + '（' + array[j] + '）與目前最小 index ' + minIdx + '（' + array[minIdx] + '）。', 'compare');
                     
-                    // 高亮比較的元素
+                    // 高亮比較中的元素
                     highlightBars([j, minIdx], 'comparing');
                     highlightCodeLine('line7');
                     await delay(getDelay());
@@ -1092,7 +1363,7 @@ console.log("排序後的陣列: ", sortedArray);</pre>
                     
                     if (array[j] < array[minIdx]) {
                         minIdx = j;
-                        addProcessLog('更新最小值索引為 ' + minIdx + '（值為 ' + array[minIdx] + '）', 'select');
+                        addProcessLog('更新最小值位置為 ' + minIdx + '（值：' + array[minIdx] + '）。', 'select');
                         highlightBars([minIdx], 'selecting');
                         highlightCodeLine('line9');
                         await delay(getDelay());
@@ -1104,9 +1375,9 @@ console.log("排序後的陣列: ", sortedArray);</pre>
                 if (minIdx !== i) {
                     swapCount++;
                     document.getElementById('swapCount').textContent = swapCount;
-                    addProcessLog('交換索引 ' + i + '（' + array[i] + '）與索引 ' + minIdx + '（' + array[minIdx] + '）', 'swap');
+                    addProcessLog('交換 index ' + i + '（' + array[i] + '）與 index ' + minIdx + '（' + array[minIdx] + '）。', 'swap');
                     
-                    // 交換元素
+                    // 執行交換
                     highlightCodeLine('line14');
                     await delay(getDelay());
                     const temp = array[i];
@@ -1117,59 +1388,72 @@ console.log("排序後的陣列: ", sortedArray);</pre>
                     highlightCodeLine('line16');
                     await delay(getDelay());
                     
-                    // 高亮交換的元素
+                    // 高亮交換中的元素
                     highlightBars([i, minIdx], 'swapping');
                     renderBars();
                     await delay(getDelay());
                 } else {
-                    addProcessLog('索引 ' + i + ' 已是正確位置，無需交換', 'done');
+                    addProcessLog('位置 ' + i + ' 已是最小值，無需交換。', 'done');
                 }
                 
-                // 標記已排序
+                // 更新已排序區
                 sortedIndices.push(i);
+                pendingIndices = buildRange(i + 1, n - 1);
+                activeIndices = [];
                 document.getElementById('sortedCount').textContent = sortedIndices.length;
                 renderBars();
                 await delay(getDelay());
             }
 
-            // 最後一個元素自動排序
+            // 收尾：標記最後元素已排序
             sortedIndices.push(n - 1);
+            pendingIndices = [];
+            activeIndices = [];
             renderBars();
             isSorting = false;
-            document.getElementById('statusLabel').textContent = '完成！';
-            showStatus('✅ 排序完成！比較 ' + compareCount + ' 次，交換 ' + swapCount + ' 次', 'success');
-            addProcessLog('排序完成，總比較 ' + compareCount + ' 次、總交換 ' + swapCount + ' 次', 'done');
+            document.getElementById('statusLabel').textContent = '已完成';
+            document.getElementById('nextStepBtn').disabled = false;
+            showStatus('排序完成！比較 ' + compareCount + ' 次，交換 ' + swapCount + ' 次。', 'success');
+            addProcessLog('排序完成，比較 ' + compareCount + ' 次，交換 ' + swapCount + ' 次。', 'done');
         }
 
-        // 高亮柱子
+        // 高亮指定元素
         function highlightBars(indices, className) {
-            const bars = document.querySelectorAll('.bar');
-            bars.forEach((bar, index) => {
-                bar.classList.remove('comparing', 'swapping', 'selecting');
-                if (indices.includes(index)) {
-                    bar.classList.add(className);
-                }
-            });
+            activeIndices = [...indices];
+            activeBarClass = className === 'swapping' ? 'swapping' : 'selecting';
+            renderBars();
         }
 
         // 暫停/繼續
         function togglePause() {
             if (!isSorting) {
-                showStatus('請先開始排序', 'warning');
+                showStatus('尚未開始排序。', 'warning');
                 return;
             }
             
             isPaused = !isPaused;
-            const nextStepBtn = document.getElementById('nextStepBtn');
-            nextStepBtn.style.display = 'inline-block';
-            nextStepBtn.disabled = !isPaused;
+            const pauseBtn = document.getElementById('pauseBtn');
             const prevStepBtn = document.getElementById('prevStepBtn');
             prevStepBtn.style.display = 'inline-block';
-            prevStepBtn.disabled = true;
-            document.getElementById('statusLabel').textContent = isPaused ? '已暫停' : '排序中...';
-            showStatus(isPaused ? '⏸ 已暫停排序' : '▶ 繼續排序', 'info');
-            if (!isPaused) {
+            const nextStepBtn = document.getElementById('nextStepBtn');
+            nextStepBtn.style.display = 'inline-block';
+            if (isPaused) {
+                pauseBtn.textContent = '▶ 繼續';
+                document.getElementById('statusLabel').textContent = '已暫停';
+                prevStepBtn.disabled = stepHistoryIndex <= 0;
+                nextStepBtn.disabled = false;
+                showStatus('已暫停排序，可使用上一步/下一步檢視。', 'info');
+            } else {
+                pauseBtn.textContent = '⏸ 暫停';
+                document.getElementById('statusLabel').textContent = '排序中...';
+                prevStepBtn.disabled = true;
+                nextStepBtn.disabled = true;
+                if (stepHistoryIndex < stepHistory.length - 1 && stepHistoryIndex >= 0) {
+                    stepHistoryIndex = stepHistory.length - 1;
+                    applyStepSnapshot(stepHistory[stepHistoryIndex]);
+                }
                 resolveStepRequest();
+                showStatus('已繼續排序。', 'info');
             }
         }
 
@@ -1179,25 +1463,30 @@ console.log("排序後的陣列: ", sortedArray);</pre>
             isPaused = false;
             array = [...originalArray];
             init();
-            document.getElementById('statusLabel').textContent = '等待中';
+            document.getElementById('statusLabel').textContent = '等待開始';
             const prevStepBtn = document.getElementById('prevStepBtn');
             if (prevStepBtn) prevStepBtn.disabled = true;
             const nextStepBtn = document.getElementById('nextStepBtn');
-            if (nextStepBtn) nextStepBtn.disabled = true;
-            showStatus('已重置為原始陣列', 'info');
-            addProcessLog('已重置為初始陣列', 'done');
+            if (nextStepBtn) nextStepBtn.disabled = false;
+            showStatus('已重置為初始陣列。', 'info');
+            addProcessLog('已重置排序。', 'done');
         }
 
-        // 延遲函數
+        // 延遲函式
         function delay(ms) {
+            if (isSorting && isPaused) {
+                return waitForStep().then(() => new Promise(resolve => setTimeout(resolve, ms)));
+            }
             return new Promise(resolve => setTimeout(resolve, ms));
         }
 
-        // 初始化頁面
+        // 頁面載入
         window.addEventListener('load', function() {
             init();
-            showStatus('準備就緒，請點擊「開始排序」按鈕', 'info');
+            showStatus('歡迎使用 Selection Sort 模擬器。', 'info');
         });
     </script>
 </body>
 </html>
+
+

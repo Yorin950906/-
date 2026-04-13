@@ -75,12 +75,12 @@
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 1600px;
             margin: 0 auto;
             background: rgba(15, 15, 35, 0.94);
             border-radius: 20px;
             box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5);
-            padding: 50px;
+            padding: 40px;
             border: 1px solid rgba(100, 150, 255, 0.25);
             position: relative;
             overflow: hidden;
@@ -129,7 +129,7 @@
 
         .algorithms-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 30px;
             margin-top: 50px;
         }
@@ -147,6 +147,9 @@
             text-decoration: none;
             color: inherit;
             box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            min-height: 380px;
         }
 
         .algorithm-card::before {
@@ -189,6 +192,7 @@
             line-height: 1.7;
             font-size: 1em;
             margin-bottom: 20px;
+            flex: 1;
         }
 
         .algorithm-complexity {
@@ -197,6 +201,7 @@
             border-radius: 12px;
             padding: 18px;
             margin-top: 20px;
+            margin-top: auto;
         }
 
         .complexity-title {
@@ -246,8 +251,9 @@
 
         .features-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 30px;
+            align-items: stretch;
         }
 
         .feature-item {
@@ -257,7 +263,9 @@
             border-radius: 16px;
             box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
             border: 1px solid rgba(100, 150, 255, 0.14);
+            min-height: 220px;
         }
+
 
         .feature-icon {
             font-size: 2.5em;
@@ -323,6 +331,18 @@
             .features-grid {
                 grid-template-columns: 1fr;
             }
+
+        }
+
+        @media (max-width: 1200px) {
+            .algorithms-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
         }
 
 
@@ -520,6 +540,20 @@
                     <h3 class="feature-title">詳細說明</h3>
                     <p class="feature-description">
                         每個算法都配有完整的原理說明、程式碼實現和使用指南。
+                    </p>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">🎨</span>
+                    <h3 class="feature-title">區塊顏色邏輯</h3>
+                    <p class="feature-description">
+                        紅色代表尚未處理，藍色代表比較中，黃色代表目前焦點或交換中，綠色代表已排序；部分頁面會用紫色補充標示選取狀態。
+                    </p>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">🧭</span>
+                    <h3 class="feature-title">逐步導航學習</h3>
+                    <p class="feature-description">
+                        透過上一步、下一步與暫停控制，精準追蹤每次比較與交換，快速掌握每種排序流程的細節。
                     </p>
                 </div>
             </div>

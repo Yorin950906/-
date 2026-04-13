@@ -78,7 +78,7 @@
         }
 
         .container {
-            max-width: 1000px;
+            max-width: 1600px;
             margin: 0 auto;
             background: rgba(15, 15, 35, 0.94);
             border-radius: 20px;
@@ -109,6 +109,15 @@
             text-shadow: 0 0 10px rgba(100, 150, 255, 0.5);
         }
 
+        .simulator-title {
+            color: #C7D9FF;
+            margin-bottom: 30px;
+            margin-top: 20px;
+            font-size: 1.8em;
+            font-weight: 700;
+            text-align: center;
+        }
+
         .subtitle {
             text-align: center;
             color: #A0C4FF;
@@ -117,13 +126,27 @@
         }
 
         .control-panel {
-            background: linear-gradient(135deg, #1E1E3F 0%, #2A2A5E 100%);
-            padding: 25px;
-            border-radius: 18px;
-            margin-bottom: 30px;
-            border-left: 5px solid #5C8AE8;
-            border: 1px solid rgba(100, 150, 255, 0.3);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(135deg, rgba(30, 30, 63, 0.95) 0%, rgba(42, 42, 94, 0.95) 100%);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 35px;
+            border: 2px solid rgba(92, 138, 232, 0.3);
+            box-shadow: 
+                0 0 30px rgba(92, 138, 232, 0.1),
+                inset 0 0 50px rgba(0, 0, 0, 0.3),
+                0 12px 36px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(4px);
+            position: relative;
+        }
+
+        .control-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(92, 138, 232, 0.5), transparent);
         }
 
         .control-group {
@@ -196,53 +219,87 @@
         .btn-primary {
             background: linear-gradient(135deg, #5C8AE8 0%, #3D6ED1 100%);
             color: #FFFFFF;
-            box-shadow: 0 8px 18px rgba(92, 138, 232, 0.3);
+            box-shadow: 
+                0 8px 20px rgba(92, 138, 232, 0.35),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .btn-primary:hover {
-            background: linear-gradient(135deg, #4B7FDA 0%, #3256B8 100%);
-            transform: translateY(-2px);
-            box-shadow: 0 10px 22px rgba(92, 138, 232, 0.4);
+            background: linear-gradient(135deg, #6B95F2 0%, #4B7FDA 100%);
+            transform: translateY(-3px);
+            box-shadow: 
+                0 12px 28px rgba(92, 138, 232, 0.45),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
         }
 
         .btn-secondary {
-            background: linear-gradient(135deg, #2A2A5E 0%, #3A3A7E 100%);
+            background: linear-gradient(135deg, rgba(42, 42, 94, 0.9) 0%, rgba(58, 58, 126, 0.9) 100%);
             color: #C7D9FF;
-            border: 1px solid rgba(100, 150, 255, 0.5);
-            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(124, 193, 255, 0.4);
+            box-shadow: 
+                inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+                0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .btn-secondary:hover {
-            background: linear-gradient(135deg, #3A3A7E 0%, #4A4A9E 100%);
+            background: linear-gradient(135deg, rgba(58, 58, 126, 0.95) 0%, rgba(74, 74, 158, 0.95) 100%);
+            border-color: rgba(124, 193, 255, 0.6);
+            box-shadow: 
+                inset 0 0 0 1px rgba(255, 255, 255, 0.15),
+                0 6px 16px rgba(124, 193, 255, 0.2);
         }
 
         .btn-success {
-            background: linear-gradient(135deg, #4CAF50 0%, #388E3C 100%);
+            background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
             color: #FFFFFF;
+            box-shadow: 
+                0 8px 20px rgba(76, 175, 80, 0.35),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .btn-success:hover {
-            background: linear-gradient(135deg, #45A049 0%, #2E7D32 100%);
-            transform: translateY(-2px);
-            box-shadow: 0 10px 22px rgba(76, 175, 80, 0.4);
+            background: linear-gradient(135deg, #66BB6A 0%, #388E3C 100%);
+            transform: translateY(-3px);
+            box-shadow: 
+                0 12px 28px rgba(76, 175, 80, 0.45),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
         }
 
         .btn-warning {
-            background: linear-gradient(135deg, #7C4DFF 0%, #5E35B1 100%);
+            background: linear-gradient(135deg, #FF9800 0%, #E65100 100%);
             color: #FFFFFF;
+            box-shadow: 
+                0 8px 20px rgba(255, 152, 0, 0.35),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .btn-warning:hover {
-            background: linear-gradient(135deg, #6A1B9A 0%, #4A148C 100%);
+            background: linear-gradient(135deg, #FFA726 0%, #D84315 100%);
+            transform: translateY(-3px);
+            box-shadow: 
+                0 12px 28px rgba(255, 152, 0, 0.45),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
         }
 
         .btn-danger {
-            background: linear-gradient(135deg, #F44336 0%, #D32F2F 100%);
+            background: linear-gradient(135deg, #F44336 0%, #C62828 100%);
             color: #FFFFFF;
+            box-shadow: 
+                0 8px 20px rgba(244, 67, 54, 0.35),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .btn-danger:hover {
-            background: linear-gradient(135deg, #E53935 0%, #C62828 100%);
+            background: linear-gradient(135deg, #EF5350 0%, #B71C1C 100%);
+            transform: translateY(-3px);
+            box-shadow: 
+                0 12px 28px rgba(244, 67, 54, 0.45),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
         }
 
         .btn-group {
@@ -268,31 +325,81 @@
             min-width: 60px;
         }
 
+        .simulator-content-wrapper {
+            display: flex;
+            gap: 35px;
+            margin-bottom: 40px;
+            align-items: stretch;
+        }
+
+        .viz-column {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .sidebar-column {
+            flex: 0;
+            width: 680px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            flex-shrink: 0;
+        }
+
         .visualization {
             background: linear-gradient(180deg, rgba(30, 30, 63, 0.95) 0%, rgba(42, 42, 94, 0.9) 100%);
-            padding: 40px 20px;
-            border-radius: 18px;
-            margin-bottom: 30px;
-            min-height: 350px;
+            padding: 45px 25px;
+            border-radius: 22px;
+            margin-bottom: 0;
+            min-height: 380px;
             display: flex;
             flex-direction: column;
             justify-content: flex-end;
-            border: 1px solid rgba(100, 150, 255, 0.3);
-            box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.3), 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(124, 193, 255, 0.4);
+            box-shadow: 
+                0 0 40px rgba(92, 138, 232, 0.15),
+                inset 0 0 60px rgba(0, 0, 0, 0.4),
+                0 15px 40px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(4px);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .visualization::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(124, 193, 255, 0.5), transparent);
+        }
+
+        .visualization::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(124, 193, 255, 0.3), transparent);
         }
 
         .bars-container {
             display: flex;
             align-items: flex-end;
             justify-content: center;
-            gap: 10px;
-            height: 280px;
+            gap: 8px;
+            height: 300px;
+            position: relative;
+            z-index: 1;
         }
 
         .bar {
-            background: linear-gradient(135deg, #5C8AE8 0%, #7CC1FF 100%);
-            border-radius: 10px 10px 4px 4px;
-            transition: all 0.35s ease;
+            background: linear-gradient(135deg, #E74C3C 0%, #FF6B6B 100%);
+            border-radius: 12px 12px 6px 6px;
+            transition: all 0.35s cubic-bezier(0.4, 0.0, 0.2, 1);
             position: relative;
             display: flex;
             flex-direction: column;
@@ -300,59 +407,85 @@
             align-items: center;
             color: #FFFFFF;
             font-weight: 700;
-            font-size: 0.82em;
+            font-size: 0.75em;
             padding-top: 8px;
-            min-width: 34px;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            min-width: 36px;
+            box-shadow: 
+                0 8px 24px rgba(231, 76, 60, 0.3),
+                0 4px 12px rgba(0, 0, 0, 0.3);
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+        }
+
+        .bar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            border-radius: 12px 12px 0 0;
         }
 
         .bar.comparing {
-            background: linear-gradient(135deg, #E74C3C 0%, #FF6B6B 100%);
-            box-shadow: 0 0 24px rgba(255, 107, 107, 0.6);
-            animation: pulse 1.2s infinite;
+            background: linear-gradient(135deg, #5C8AE8 0%, #7CC1FF 100%);
+            box-shadow: 
+                0 0 32px rgba(124, 193, 255, 0.7),
+                0 8px 24px rgba(92, 138, 232, 0.4);
+            animation: pulse 1.0s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+            filter: drop-shadow(0 0 8px rgba(124, 193, 255, 0.5));
             color: #FFFFFF;
         }
 
         .bar.sorted {
             background: linear-gradient(135deg, #27AE60 0%, #2ECC71 100%);
-            box-shadow: 0 0 18px rgba(46, 204, 113, 0.35);
+            box-shadow: 
+                0 0 24px rgba(46, 204, 113, 0.5),
+                0 8px 20px rgba(39, 174, 96, 0.3);
+            filter: drop-shadow(0 0 6px rgba(46, 204, 113, 0.4));
+            animation: sortComplete 0.6s ease;
             color: #FFFFFF;
         }
 
         .bar.selecting {
             background: linear-gradient(180deg, #9A94FF 0%, #5E7CEC 100%);
-            box-shadow: 0 0 24px rgba(90, 124, 236, 0.6);
-            animation: glow 1.3s infinite alternate;
+            box-shadow: 
+                0 0 32px rgba(90, 124, 236, 0.7),
+                0 8px 24px rgba(90, 124, 236, 0.4);
+            animation: glow 1.2s ease-in-out infinite alternate;
+            filter: drop-shadow(0 0 8px rgba(90, 124, 236, 0.5));
             color: #FFFFFF;
         }
 
         .bar.swapping {
             background: linear-gradient(135deg, #F39C12 0%, #F1C40F 100%);
-            box-shadow: 0 0 24px rgba(241, 196, 15, 0.6);
-            animation: swap 0.5s ease-in-out, shake 0.5s ease-in-out;
-            color: #FFFFFF;
+            box-shadow: 
+                0 0 32px rgba(241, 196, 15, 0.7),
+                0 8px 24px rgba(243, 156, 18, 0.4);
+            animation: swap 0.5s ease-in-out;
+            filter: drop-shadow(0 0 8px rgba(241, 196, 15, 0.6));
+            color: #2C3E50;
+        }
+
+        @keyframes sortComplete {
+            0% { opacity: 1; filter: brightness(1); }
+            50% { opacity: 0.9; filter: brightness(1.12); }
+            100% { opacity: 1; filter: brightness(1); }
         }
 
         @keyframes swap {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.2); }
+            0%, 100% { opacity: 1; filter: brightness(1); }
+            50% { opacity: 0.88; filter: brightness(1.15); }
         }
 
         @keyframes pulse {
-            0% { opacity: 1; }
-            50% { opacity: 0.7; }
-            100% { opacity: 1; }
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
         }
 
         @keyframes glow {
-            0% { box-shadow: 0 0 20px rgba(90, 124, 236, 0.35); }
-            100% { box-shadow: 0 0 30px rgba(90, 124, 236, 0.55); }
-        }
-
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-5px); }
-            75% { transform: translateX(5px); }
+            0% { box-shadow: 0 0 20px rgba(90, 124, 236, 0.4), 0 8px 20px rgba(90, 124, 236, 0.2); filter: drop-shadow(0 0 6px rgba(90, 124, 236, 0.4)); }
+            100% { box-shadow: 0 0 40px rgba(90, 124, 236, 0.8), 0 8px 28px rgba(90, 124, 236, 0.5); filter: drop-shadow(0 0 12px rgba(90, 124, 236, 0.7)); }
         }
 
         @keyframes backgroundShift {
@@ -389,13 +522,37 @@
         }
 
         .info-box {
-            background: linear-gradient(135deg, #1E1E3F 0%, #2A2A5E 100%);
-            color: #E0E6FF;
-            padding: 22px;
-            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(30, 30, 63, 0.95) 0%, rgba(42, 42, 94, 0.95) 100%);
+            color: #DCE3FF;
+            padding: 25px;
+            border-radius: 18px;
             text-align: center;
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
-            border: 1px solid rgba(100, 150, 255, 0.3);
+            box-shadow: 
+                0 0 25px rgba(92, 138, 232, 0.1),
+                inset 0 0 40px rgba(0, 0, 0, 0.2),
+                0 8px 24px rgba(0, 0, 0, 0.25);
+            border: 2px solid rgba(124, 193, 255, 0.3);
+            backdrop-filter: blur(4px);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .info-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(124, 193, 255, 0.4), transparent);
+        }
+
+        .info-box:hover {
+            transform: translateY(-4px);
+            box-shadow: 
+                0 0 35px rgba(92, 138, 232, 0.2),
+                inset 0 0 40px rgba(0, 0, 0, 0.2),
+                0 12px 32px rgba(0, 0, 0, 0.35);
         }
 
         .info-label {
@@ -412,45 +569,104 @@
         }
 
         .code-section {
-            background: linear-gradient(135deg, #1A1A2E 0%, #2A2A5E 100%);
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.95) 0%, rgba(42, 42, 86, 0.95) 100%);
             color: #E0E6FF;
-            padding: 25px;
-            border-radius: 16px;
+            padding: 28px;
+            border-radius: 18px;
             overflow-x: auto;
-            margin-top: 30px;
-            border-left: 5px solid #5C8AE8;
-            border: 1px solid rgba(100, 150, 255, 0.3);
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+            margin-top: 0;
+            border: 2px solid rgba(124, 193, 255, 0.3);
+            box-shadow: 
+                0 0 30px rgba(92, 138, 232, 0.1),
+                inset 0 0 50px rgba(0, 0, 0, 0.3),
+                0 10px 30px rgba(0, 0, 0, 0.3);
+            max-height: 320px;
+            overflow-y: auto;
+            width: 100%;
+            backdrop-filter: blur(4px);
+            position: relative;
+        }
+
+        .code-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(124, 193, 255, 0.4), transparent);
         }
 
         .code-section h3 {
-            color: #A0C4FF;
-            margin-bottom: 15px;
+            color: #A8D5FF;
+            margin-bottom: 18px;
+            font-size: 1.15em;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .code-section h3::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: linear-gradient(180deg, #7CC1FF 0%, #5C8AE8 100%);
+            border-radius: 2px;
         }
 
         .code-section pre {
             font-family: 'Courier New', monospace;
             font-size: 0.9em;
-            line-height: 1.6;
+            line-height: 1.0;
             margin: 0;
         }
 
         .trace-section {
-            background: linear-gradient(135deg, rgba(27, 36, 77, 0.95) 0%, rgba(44, 42, 86, 0.95) 100%);
-            color: #E0E6FF;
-            padding: 18px;
-            border-radius: 12px;
-            margin-top: 15px;
-            margin-bottom: 15px;
-            border-left: 3px solid #7C8CFF;
-            border: 1px solid rgba(100, 150, 255, 0.2);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+            background: linear-gradient(135deg, rgba(27, 36, 77, 0.95) 0%, rgba(44, 54, 98, 0.95) 100%);
+            color: #DCE3FF;
+            padding: 22px;
+            border-radius: 18px;
+            margin-top: 0;
+            margin-bottom: 0;
+            border: 2px solid rgba(124, 193, 255, 0.3);
+            box-shadow: 
+                0 0 30px rgba(123, 140, 255, 0.1),
+                inset 0 0 40px rgba(0, 0, 0, 0.2),
+                0 8px 24px rgba(0, 0, 0, 0.25);
+            max-height: 250px;
+            overflow-y: auto;
+            width: 100%;
+            backdrop-filter: blur(4px);
+            position: relative;
+        }
+
+        .trace-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(123, 140, 255, 0.4), transparent);
         }
 
         .trace-section h3 {
-            margin: 0 0 14px;
-            color: #A8C7FF;
-            font-size: 1.2em;
+            margin: 0 0 16px;
+            color: #B8D4FF;
+            font-size: 1.15em;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .trace-section h3::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: linear-gradient(180deg, #9AB0FF 0%, #7C8CFF 100%);
+            border-radius: 2px;
         }
 
         .trace-section ol {
@@ -476,43 +692,50 @@
         }
 
         .trace-content {
-            background: rgba(10, 10, 30, 0.6);
-            padding: 12px;
-            border-radius: 8px;
+            background: rgba(15, 20, 50, 0.7);
+            padding: 14px;
+            border-radius: 10px;
             font-family: 'Courier New', monospace;
-            font-size: 0.85em;
-            line-height: 1.4;
-            min-height: 40px;
-            color: #E0E6FF;
-        }
-
-        .trace-line {
-            padding: 4px 8px;
-            margin: 2px 0;
-            border-left: 3px solid transparent;
+            font-size: 0.88em;
+            line-height: 1.5;
+            min-height: 45px;
+            color: #D8E0FF;
+            border-left: 3px solid rgba(123, 140, 255, 0.6);
             transition: all 0.3s ease;
         }
 
+        .trace-line {
+            padding: 5px 10px;
+            margin: 3px 0;
+            border-left: 3px solid transparent;
+            border-radius: 4px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: transparent;
+        }
+
         .trace-line.current {
-            background: rgba(100, 150, 255, 0.3);
+            background: linear-gradient(90deg, rgba(100, 150, 255, 0.25) 0%, transparent 100%);
             border-left-color: #FFD700;
-            box-shadow: inset 0 0 10px rgba(100, 150, 255, 0.2);
+            padding-left: 14px;
+            box-shadow: inset 0 0 12px rgba(100, 150, 255, 0.15);
         }
 
         span[id^="line"], span[id^="trace"] {
             display: block;
-            padding: 0px 2px;
+            padding: 2px 4px;
             border-left: 3px solid transparent;
             margin-left: -4px;
             margin-bottom: 0px;
-            transition: all 0.3s ease;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             line-height: 1.0;
+            border-radius: 3px;
         }
 
         span[id^="line"].highlight, span[id^="trace"].highlight {
-            background: rgba(100, 150, 255, 0.3);
+            background: linear-gradient(90deg, rgba(100, 150, 255, 0.3) 0%, transparent 100%);
             border-left-color: #FFD700;
-            box-shadow: inset 0 0 10px rgba(100, 150, 255, 0.2);
+            box-shadow: inset 0 0 12px rgba(100, 150, 255, 0.15);
+            padding-left: 8px;
         }
 
         .status-message {
@@ -683,23 +906,25 @@
             </div>
         </div>
 
-        <!-- 視覺化區域 -->
-        <div class="visualization">
-            <div class="bars-container" id="barsContainer"></div>
-        </div>
-
-        <div class="trace-section">
-            <h3>📜 程式碼逐行追蹤</h3>
-            <div id="codeTrace" class="trace-content">
-                <div class="trace-line">等待開始排序...</div>
+        <!-- 視覺化區域與右側欄 -->
+        <div class="simulator-content-wrapper">
+            <div class="viz-column">
+                <div class="visualization">
+                    <div class="bars-container" id="barsContainer"></div>
+                </div>
             </div>
-        </div>
+            <div class="sidebar-column">
+                <div class="trace-section">
+                    <h3>📜 程式碼逐行追蹤</h3>
+                    <div id="codeTrace" class="trace-content">
+                        <div class="trace-line">等待開始排序...</div>
+                    </div>
+                </div>
 
-        <!-- 虛擬程式碼 -->
-        <div class="code-section">
-            <h3>📝 虛擬程式碼</h3>
-            <pre>
-<span id="line1">function bubbleSort(arr) {</span>
+                <!-- 虛擬程式碼 -->
+                <div class="code-section">
+                    <h3>📝 虛擬程式碼</h3>
+                    <pre><span id="line1">function bubbleSort(arr) {</span>
 <span id="line2">    let n = arr.length;</span>
 <span id="line3">    let comparisons = 0;</span>
 <span id="line4">    let swaps = 0;</span>
@@ -715,6 +940,8 @@
 <span id="line14">    }</span>
 <span id="line15">    return { array: arr, comparisons, swaps };</span>
 <span id="line16">}</span></pre>
+                </div>
+            </div>
         </div>
 
         <!-- 教學內容 -->
@@ -802,6 +1029,9 @@ console.log("排序後的陣列: ", sortedArray);</pre>
         let displayCompareCount = 0;
         let displaySwapCount = 0;
         let displaySortedIndices = [];
+        let displayPendingIndices = [];
+        let displayActiveIndices = [];
+        let displayActiveBarClass = 'swapping';
         let history = [];
         let historyIndex = -1;
         let sortGenerator = null;
@@ -823,6 +1053,9 @@ console.log("排序後的陣列: ", sortedArray);</pre>
             displayCompareCount = 0;
             displaySwapCount = 0;
             displaySortedIndices = [];
+            displayPendingIndices = [];
+            displayActiveIndices = [];
+            displayActiveBarClass = 'swapping';
             history = [];
             historyIndex = -1;
             sortDone = false;
@@ -830,13 +1063,16 @@ console.log("排序後的陣列: ", sortedArray);</pre>
             document.getElementById('swapCount').textContent = '0';
             document.getElementById('sortedCount').textContent = '0';
             document.getElementById('statusMessage').innerHTML = '';
-            document.getElementById('pauseBtn').style.display = 'none';
+            const pauseBtn = document.getElementById('pauseBtn');
+            pauseBtn.style.display = 'inline-block';
+            pauseBtn.textContent = '⏸ 暫停';
+            pauseBtn.disabled = true;
             const prevStepBtn = document.getElementById('prevStepBtn');
             prevStepBtn.style.display = 'inline-block';
             prevStepBtn.disabled = true;
             const nextStepBtn = document.getElementById('nextStepBtn');
             nextStepBtn.style.display = 'inline-block';
-            nextStepBtn.disabled = true;
+            nextStepBtn.disabled = false;
             renderBars();
         }
 
@@ -888,12 +1124,21 @@ console.log("排序後的陣列: ", sortedArray);</pre>
                 bar.style.width = barWidth + 'px';
                 bar.textContent = value;
                 
-                if (displaySortedIndices.includes(index)) {
+                if (displayActiveIndices.includes(index)) {
+                    bar.classList.add(displayActiveBarClass);
+                } else if (displayPendingIndices.includes(index)) {
+                    bar.classList.add('comparing');
+                } else if (displaySortedIndices.includes(index)) {
                     bar.classList.add('sorted');
                 }
                 
                 container.appendChild(bar);
             });
+        }
+
+        function buildRange(start, end) {
+            if (end < start) return [];
+            return Array.from({ length: end - start + 1 }, (_, offset) => start + offset);
         }
 
         // 顯示狀態訊息
@@ -912,11 +1157,11 @@ console.log("排序後的陣列: ", sortedArray);</pre>
 
         // 開始排序
         // 開始排序
-        async function startSort() {
+        async function startSort(startPaused = false) {
             if (isSorting) return;
 
             isSorting = true;
-            isPaused = false;
+            isPaused = startPaused;
             stepRequested = false;
             stepRequestResolver = null;
             compareCount = 0;
@@ -926,6 +1171,9 @@ console.log("排序後的陣列: ", sortedArray);</pre>
             displayCompareCount = 0;
             displaySwapCount = 0;
             displaySortedIndices = [];
+            displayPendingIndices = [];
+            displayActiveIndices = [];
+            displayActiveBarClass = 'swapping';
             history = [];
             historyIndex = -1;
             sortDone = false;
@@ -935,14 +1183,19 @@ console.log("排序後的陣列: ", sortedArray);</pre>
             document.getElementById('sortedCount').textContent = '0';
 
             document.getElementById('statusLabel').textContent = '排序中...';
-            document.getElementById('pauseBtn').style.display = 'inline-block';
-            document.getElementById('pauseBtn').textContent = '⏸ 暫停';
+            const pauseBtn = document.getElementById('pauseBtn');
+            pauseBtn.style.display = 'inline-block';
+            pauseBtn.disabled = false;
+            pauseBtn.textContent = isPaused ? '▶ 繼續' : '⏸ 暫停';
             const prevStepBtn = document.getElementById('prevStepBtn');
             prevStepBtn.style.display = 'inline-block';
             prevStepBtn.disabled = true;
             const nextStepBtn = document.getElementById('nextStepBtn');
             nextStepBtn.style.display = 'inline-block';
-            nextStepBtn.disabled = true;
+            nextStepBtn.disabled = !isPaused;
+            if (isPaused) {
+                document.getElementById('statusLabel').textContent = '已暫停';
+            }
 
             await runAutoSort();
         }
@@ -956,6 +1209,7 @@ console.log("排序後的陣列: ", sortedArray);</pre>
                 yield {
                     line: 5,
                     traceText: `for (let i = 0; i < ${n - 1}; i++) { // i = ${i}`,
+                    pendingIndices: buildRange(0, n - i - 1),
                     barIndices: [],
                     barClass: ''
                 };
@@ -964,6 +1218,7 @@ console.log("排序後的陣列: ", sortedArray);</pre>
                     yield {
                         line: 6,
                         traceText: `for (let j = 0; j < ${n - i - 1}; j++) { // j = ${j}`,
+                        pendingIndices: buildRange(0, n - i - 1),
                         barIndices: [],
                         barClass: ''
                     };
@@ -972,6 +1227,7 @@ console.log("排序後的陣列: ", sortedArray);</pre>
                     yield {
                         line: 7,
                         traceText: 'comparisons++;',
+                        pendingIndices: buildRange(0, n - i - 1),
                         barIndices: [j, j + 1],
                         barClass: 'comparing'
                     };
@@ -980,6 +1236,7 @@ console.log("排序後的陣列: ", sortedArray);</pre>
                         yield {
                             line: 8,
                             traceText: `if (arr[${j}] > arr[${j + 1}]) { // ${array[j]} > ${array[j + 1]}`,
+                            pendingIndices: buildRange(0, n - i - 1),
                             barIndices: [j, j + 1],
                             barClass: 'swapping'
                         };
@@ -990,6 +1247,7 @@ console.log("排序後的陣列: ", sortedArray);</pre>
                         yield {
                             line: 10,
                             traceText: `[arr[${j}], arr[${j + 1}]] = [arr[${j + 1}], arr[${j}]];`,
+                            pendingIndices: buildRange(0, n - i - 1),
                             barIndices: [j, j + 1],
                             barClass: 'swapping'
                         };
@@ -997,6 +1255,7 @@ console.log("排序後的陣列: ", sortedArray);</pre>
                         yield {
                             line: 8,
                             traceText: `if (arr[${j}] > arr[${j + 1}]) { // ${array[j]} <= ${array[j + 1]} (不交換)`,
+                            pendingIndices: buildRange(0, n - i - 1),
                             barIndices: [j, j + 1],
                             barClass: 'comparing'
                         };
@@ -1007,6 +1266,7 @@ console.log("排序後的陣列: ", sortedArray);</pre>
                 yield {
                     line: 5,
                     traceText: `// 第 ${i + 1} 輪結束，索引 ${n - i - 1} 已排序`,
+                    pendingIndices: buildRange(0, n - i - 2),
                     barIndices: [],
                     barClass: ''
                 };
@@ -1016,6 +1276,7 @@ console.log("排序後的陣列: ", sortedArray);</pre>
             yield {
                 line: 15,
                 traceText: 'return { array: arr, comparisons, swaps };',
+                pendingIndices: [],
                 barIndices: [],
                 barClass: ''
             };
@@ -1050,13 +1311,16 @@ console.log("排序後的陣列: ", sortedArray);</pre>
             sortDone = true;
             isSorting = false;
             document.getElementById('statusLabel').textContent = '完成！';
-            document.getElementById('pauseBtn').style.display = 'none';
+            const pauseBtn = document.getElementById('pauseBtn');
+            pauseBtn.style.display = 'inline-block';
+            pauseBtn.textContent = '⏸ 暫停';
+            pauseBtn.disabled = true;
             const prevStepBtn = document.getElementById('prevStepBtn');
             prevStepBtn.style.display = 'inline-block';
             prevStepBtn.disabled = historyIndex <= 0;
             const nextStepBtn = document.getElementById('nextStepBtn');
             nextStepBtn.style.display = 'inline-block';
-            nextStepBtn.disabled = true;
+            nextStepBtn.disabled = false;
             showStatus('✅ 排序完成！比較 ' + compareCount + ' 次，交換 ' + swapCount + ' 次', 'success');
             highlightTraceLine(0);
         }
@@ -1094,12 +1358,20 @@ console.log("排序後的陣列: ", sortedArray);</pre>
                 compareCount,
                 swapCount,
                 sortedIndices: [...sortedIndices],
+                pendingIndices: [...(step.pendingIndices || [])],
                 line: step.line,
                 traceText: step.traceText,
                 barIndices: step.barIndices || [],
                 barClass: step.barClass || ''
             });
             historyIndex = history.length - 1;
+
+            if (isPaused) {
+                const prevStepBtn = document.getElementById('prevStepBtn');
+                prevStepBtn.disabled = historyIndex <= 0;
+                const nextStepBtn = document.getElementById('nextStepBtn');
+                nextStepBtn.disabled = false;
+            }
         }
 
         function renderSnapshot(snapshot) {
@@ -1107,6 +1379,7 @@ console.log("排序後的陣列: ", sortedArray);</pre>
             displayCompareCount = snapshot.compareCount;
             displaySwapCount = snapshot.swapCount;
             displaySortedIndices = [...snapshot.sortedIndices];
+            displayPendingIndices = [...snapshot.pendingIndices];
             renderBars();
             updateStats();
             highlightTraceLine(snapshot.line, snapshot.traceText);
@@ -1131,7 +1404,7 @@ console.log("排序後的陣列: ", sortedArray);</pre>
                 const nextStepBtn = document.getElementById('nextStepBtn');
                 nextStepBtn.style.display = 'inline-block';
                 nextStepBtn.disabled = (historyIndex === history.length - 1 && sortDone);
-                showStatus('⏸ 已暫停排序，可以點擊"上一部"或"下一步"', 'info');
+                showStatus('⏸ 已暫停排序，可以點擊"上一步"或"下一步"', 'info');
             } else {
                 pauseBtn.textContent = '⏸ 暫停';
                 document.getElementById('statusLabel').textContent = '排序中...';
@@ -1153,7 +1426,9 @@ console.log("排序後的陣列: ", sortedArray);</pre>
         // 下一步執行
         function nextStep() {
             if (!isSorting) {
-                showStatus('請先開始排序', 'warning');
+                startSort(true);
+                stepRequested = true;
+                resolveStepRequest();
                 return;
             }
             if (!isPaused) {
@@ -1245,13 +1520,9 @@ console.log("排序後的陣列: ", sortedArray);</pre>
 
         // 高亮柱子
         function highlightBars(indices, className) {
-            const bars = document.querySelectorAll('.bar');
-            bars.forEach((bar, index) => {
-                bar.classList.remove('comparing', 'swapping');
-                if (indices.includes(index)) {
-                    bar.classList.add(className);
-                }
-            });
+            displayActiveIndices = [...indices];
+            displayActiveBarClass = className === 'comparing' ? 'swapping' : (className || 'swapping');
+            renderBars();
         }
 
         // 重置
@@ -1266,13 +1537,16 @@ console.log("排序後的陣列: ", sortedArray);</pre>
             array = [...originalArray];
             init();
             document.getElementById('statusLabel').textContent = '等待中';
-            document.getElementById('pauseBtn').style.display = 'none';
+            const pauseBtn = document.getElementById('pauseBtn');
+            pauseBtn.style.display = 'inline-block';
+            pauseBtn.textContent = '⏸ 暫停';
+            pauseBtn.disabled = true;
             const prevStepBtn = document.getElementById('prevStepBtn');
             prevStepBtn.style.display = 'inline-block';
             prevStepBtn.disabled = true;
             const nextStepBtn = document.getElementById('nextStepBtn');
             nextStepBtn.style.display = 'inline-block';
-            nextStepBtn.disabled = true;
+            nextStepBtn.disabled = false;
             showStatus('已重置為原始陣列', 'info');
         }
 
